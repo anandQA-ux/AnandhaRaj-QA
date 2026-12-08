@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-page="dropdowns" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fifteen dropdown practice cases: native selects, searchable custom dropdowns, cascading country state city, grouped options and auto-suggestion.">
+  <title>Dropdowns Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="dropdowns-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Fifteen dropdown variations — native selects you can drive with the Select class, and custom div-based dropdowns that need click-by-click automation."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>Native select vs. custom dropdown</h4>
+          <ul>
+            <li>Cases 1, 3, 4, 7, 8, 9, 10, 11, 12, 13 use real <code class="inline-code">&lt;select&gt;</code> tags —
+                use Selenium’s <code class="inline-code">Select</code> class or Playwright’s
+                <code class="inline-code">selectOption()</code>.</li>
+            <li>Cases 2, 14, 15 are <code class="inline-code">&lt;div&gt;</code>-based widgets — you must click the
+                toggle, wait for the list, then click the option.</li>
+            <li>Case 5/6 is the cascading country → state → city chain. Each child stays disabled until its parent
+                has a value.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> every selection is echoed into a result box and
+            into the automation event log with the selected value.</span>
+        </div>
+      </div>
+
+      <!-- 1 · STANDARD SELECT -->
+      <section class="section" data-testid="standard-select-section">
+        <div class="section-head">
+          <div><h2>1 · Standard HTML select</h2>
+            <p>Single selection using a plain <code class="inline-code">&lt;select&gt;</code> element.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+        <div class="field" style="max-width:340px">
+          <label for="standard-select">Choose your role</label>
+          <select id="standard-select" name="role" class="form-control" data-testid="standard-select" aria-label="Choose your role">
+            <option value="">-- Select a role --</option>
+            <option value="qa">QA Engineer</option>
+            <option value="sdet">SDET</option>
+            <option value="dev">Developer</option>
+            <option value="ba">Business Analyst</option>
+            <option value="manager">Test Manager</option>
+          </select>
+        </div>
+        <div class="result-box mt-2" id="standard-select-result" data-testid="standard-select-result">No role selected.</div>
+      </section>
+
+      <!-- 2 · SEARCHABLE CUSTOM DROPDOWN -->
+      <section class="section" data-testid="searchable-section">
+        <div class="section-head">
+          <div><h2>2 · Custom searchable dropdown</h2>
+            <p>Div-based widget with a search box, keyboard navigation and ARIA roles.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+        <div class="custom-select" id="searchable-dropdown" data-testid="searchable-dropdown">
+          <button class="cs-toggle" type="button" id="searchable-toggle" data-testid="searchable-toggle"
+                  aria-haspopup="listbox" aria-expanded="false" aria-labelledby="searchable-label">
+            <span id="searchable-label" data-testid="searchable-value">-- Select a city --</span>
+            <span class="caret" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-search">
+              <input type="search" id="searchable-search" class="form-control" placeholder="Type to filter cities…"
+                     data-testid="searchable-search" aria-label="Filter cities" autocomplete="off">
+            </div>
+            <ul class="cs-options" id="searchable-options" role="listbox" aria-label="City options" data-testid="searchable-options"></ul>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="searchable-result" data-testid="searchable-result">No city selected.</div>
+      </section>
+
+      <!-- 3 & 4 · SINGLE / MULTI SELECT -->
+      <section class="section" data-testid="single-multi-section">
+        <div class="section-head">
+          <div><h2>3 &amp; 4 · Single-selection and multi-selection dropdowns</h2>
+            <p>Native single select plus a native multiple select and a custom pill-based multi-select.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="single-selection">Single selection</label>
+            <select id="single-selection" name="singleSelection" class="form-control"
+                    data-testid="single-selection" aria-label="Single selection dropdown">
+              <option value="chrome">Chrome</option>
+              <option value="edge" selected>Edge</option>
+              <option value="firefox">Firefox</option>
+              <option value="webkit">WebKit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="multi-selection">Multi selection <span class="hint">(Ctrl / Cmd + click)</span></label>
+            <select id="multi-selection" name="multiSelection" class="form-control" multiple size="5"
+                    data-testid="multi-selection" aria-label="Multi selection dropdown">
+              <option value="Smoke">Smoke</option>
+              <option value="Sanity">Sanity</option>
+              <option value="Regression">Regression</option>
+              <option value="Integration">Integration</option>
+              <option value="E2E">End to end</option>
+            </select>
+            <div class="btn-group mt-1">
+              <button class="btn btn-xs btn-secondary" type="button" id="select-all-multi" data-testid="select-all-multi">Select all</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="deselect-all-multi" data-testid="deselect-all-multi">Deselect all</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="pill-multi-label">Custom multi-select (pills)</label>
+            <div class="pill-box" id="pill-multi" data-testid="pill-multi" role="group" aria-labelledby="pill-multi-label">
+              <span class="text-muted text-small" id="pill-empty">No skill added yet</span>
+            </div>
+            <select id="pill-source" class="form-control mt-1" data-testid="pill-source" aria-label="Add a skill">
+              <option value="">-- Add a skill --</option>
+              <option value="XPath">XPath</option>
+              <option value="CSS Selectors">CSS Selectors</option>
+              <option value="Waits">Waits</option>
+              <option value="Page Object Model">Page Object Model</option>
+              <option value="CI/CD">CI/CD</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="single-multi-result" data-testid="single-multi-result">No selection reported yet.</div>
+      </section>
+
+      <!-- 5 & 6 · CASCADING DROPDOWNS -->
+      <section class="section" data-testid="cascading-section">
+        <div class="section-head">
+          <div><h2>5 &amp; 6 · Cascading Country → State → City</h2>
+            <p>India → Tamil Nadu → Chennai / Coimbatore / Madurai / Trichy (plus United States and Australia).</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="cascade-country">Country <span class="req">*</span></label>
+            <select id="cascade-country" name="country" class="form-control" data-testid="cascade-country" aria-label="Country">
+              <option value="">-- Select country --</option>
+              <option value="India">India</option>
+              <option value="United States">United States</option>
+              <option value="Australia">Australia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cascade-state">State <span class="req">*</span></label>
+            <select id="cascade-state" name="state" class="form-control" disabled data-testid="cascade-state" aria-label="State">
+              <option value="">-- Select country first --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cascade-city">City <span class="req">*</span></label>
+            <select id="cascade-city" name="city" class="form-control" disabled data-testid="cascade-city" aria-label="City">
+              <option value="">-- Select state first --</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group mt-2">
+          <button class="btn btn-sm btn-primary" type="button" id="cascade-submit" data-testid="cascade-submit">Confirm location</button>
+          <button class="btn btn-sm btn-secondary" type="button" id="cascade-reset" data-testid="cascade-reset">Reset cascade</button>
+        </div>
+        <div class="result-box mt-2" id="cascade-result" data-testid="cascade-result">No location confirmed.</div>
+        <span class="expected"><strong>Expected result:</strong> selecting <em>India → Tamil Nadu</em> populates exactly
+          four cities: Chennai, Coimbatore, Madurai, Trichy.</span>
+      </section>
+
+      <!-- 7-13 · TRICKY NATIVE SELECTS -->
+      <section class="section" data-testid="tricky-selects-section">
+        <div class="section-head">
+          <div><h2>7 – 13 · Tricky native selects</h2>
+            <p>Duplicate option text, disabled select, delay-enabled select, dynamically populated options,
+               grouped options, keyboard navigation and a long scrolling list.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="duplicate-select">7 · Duplicate visible text</label>
+            <select id="duplicate-select" name="duplicateSelect" class="form-control"
+                    data-testid="duplicate-select" aria-label="Dropdown with duplicate option text">
+              <option value="">-- Select an environment --</option>
+              <option value="qa-1">QA</option>
+              <option value="qa-2">QA</option>
+              <option value="uat-1">UAT</option>
+              <option value="uat-2">UAT</option>
+              <option value="prod">Production</option>
+            </select>
+            <span class="hint">Two options read “QA” — select by value or index, not by text.</span>
+          </div>
+
+          <div class="field">
+            <label for="disabled-select">8 · Disabled dropdown</label>
+            <select id="disabled-select" name="disabledSelect" class="form-control" disabled
+                    data-testid="disabled-select" aria-label="Disabled dropdown">
+              <option value="locked">Locked — cannot be changed</option>
+              <option value="other">Another option</option>
+            </select>
+            <span class="hint">Assert that it is not interactable.</span>
+          </div>
+
+          <div class="field">
+            <label for="delayed-select">9 · Dropdown enabled after 4 seconds</label>
+            <select id="delayed-select" name="delayedSelect" class="form-control" disabled
+                    data-testid="delayed-select" aria-label="Dropdown enabled after a delay">
+              <option value="">-- Waiting… --</option>
+            </select>
+            <button class="btn btn-xs btn-secondary mt-1" type="button" id="restart-delayed-select"
+                    data-testid="restart-delayed-select" style="width:max-content">Restart 4s timer</button>
+          </div>
+
+          <div class="field">
+            <label for="dynamic-select">10 · Dynamically populated dropdown</label>
+            <select id="dynamic-select" name="dynamicSelect" class="form-control"
+                    data-testid="dynamic-select" aria-label="Dynamically populated dropdown">
+              <option value="">-- Press Load options --</option>
+            </select>
+            <div class="btn-group mt-1">
+              <button class="btn btn-xs btn-primary" type="button" id="load-options" data-testid="load-options">Load options (2s)</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="clear-options" data-testid="clear-options">Clear options</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="grouped-select">11 · Grouped options (optgroup)</label>
+            <select id="grouped-select" name="groupedSelect" class="form-control"
+                    data-testid="grouped-select" aria-label="Grouped options dropdown">
+              <option value="">-- Select a city --</option>
+              <optgroup label="Asia">
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Singapore">Singapore</option>
+              </optgroup>
+              <optgroup label="Europe">
+                <option value="London">London</option>
+                <option value="Berlin">Berlin</option>
+              </optgroup>
+              <optgroup label="Americas" >
+                <option value="Austin">Austin</option>
+                <option value="Toronto">Toronto</option>
+              </optgroup>
+              <optgroup label="Unavailable" disabled>
+                <option value="Antarctica">Antarctica</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="keyboard-select">12 · Keyboard navigation practice</label>
+            <select id="keyboard-select" name="keyboardSelect" class="form-control" size="4"
+                    data-testid="keyboard-select" aria-label="Keyboard navigable dropdown">
+              <option value="alpha">Alpha</option>
+              <option value="bravo">Bravo</option>
+              <option value="charlie">Charlie</option>
+              <option value="delta">Delta</option>
+              <option value="echo">Echo</option>
+            </select>
+            <span class="hint">Focus it and use ↑ ↓ Home End, or type the first letter.</span>
+          </div>
+
+          <div class="field span-2">
+            <label for="long-select">13 · Long scrolling list (100 options)</label>
+            <select id="long-select" name="longSelect" class="form-control"
+                    data-testid="long-select" aria-label="Long scrolling dropdown"></select>
+            <span class="hint">Practise selecting the last option with <code class="inline-code">(//select[@id='long-select']/option)[last()]</code>.</span>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="tricky-result" data-testid="tricky-result">No tricky dropdown interaction yet.</div>
+      </section>
+
+      <!-- 14 · DROPDOWN WITH ICONS -->
+      <section class="section" data-testid="icon-dropdown-section">
+        <div class="section-head">
+          <div><h2>14 · Custom dropdown with icons</h2>
+            <p>Options contain an icon plus two lines of text — the visible text is not a simple string.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="custom-select" id="icon-dropdown" data-testid="icon-dropdown">
+          <button class="cs-toggle" type="button" id="icon-dropdown-toggle" data-testid="icon-dropdown-toggle"
+                  aria-haspopup="listbox" aria-expanded="false">
+            <span data-testid="icon-dropdown-value">-- Select a test type --</span>
+            <span class="caret" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="cs-panel">
+            <ul class="cs-options" id="icon-dropdown-options" role="listbox" aria-label="Test type options"></ul>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="icon-dropdown-result" data-testid="icon-dropdown-result">No test type selected.</div>
+      </section>
+
+      <!-- 15 · AUTO-SUGGESTION INPUT -->
+      <section class="section" data-testid="autosuggest-section">
+        <div class="section-head">
+          <div><h2>15 · Auto-suggestion input</h2>
+            <p>Type at least one character; matching countries appear in a listbox below the field.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+        <div class="autosuggest" id="country-autosuggest">
+          <label class="form-label" for="autosuggest-input">Country search</label>
+          <input type="text" id="autosuggest-input" name="countrySearch" class="form-control"
+                 placeholder="Try: in, aus, uni…" data-testid="autosuggest-input" autocomplete="off"
+                 role="combobox" aria-expanded="false" aria-controls="autosuggest-list" aria-label="Country search">
+          <ul class="suggest-list" id="autosuggest-list" role="listbox" aria-label="Country suggestions"></ul>
+        </div>
+        <div class="result-box mt-2" id="autosuggest-result" data-testid="autosuggest-result">No suggestion selected.</div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dropdowns.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Child Window Two | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-testid="child-window-2-page">
+  <main class="container" style="max-width:720px;padding-block:2rem">
+    <div class="card">
+      <span class="badge badge-purple mb-1">Child window · 2 of 3</span>
+      <h1 id="child-two-heading" data-testid="child-two-heading">Child Window Two</h1>
+      <p class="text-small text-muted">
+        Window title: <code class="inline-code">Child Window Two | Practice Hub</code> ·
+        File: <code class="inline-code">pages/child-window-2.html</code>
+      </p>
+
+      <h3 class="mt-2">Login form in a child window</h3>
+      <p class="text-small">Valid credentials here: <strong>child / Child@123</strong></p>
+
+      <form id="child-login-form" novalidate data-testid="child-login-form">
+        <div class="field mb-2">
+          <label for="child-username">Username <span class="req">*</span></label>
+          <input type="text" id="child-username" name="childUsername" class="form-control" placeholder="child"
+                 data-testid="child-username" aria-label="Child window username">
+          <span class="error-msg" id="child-username-error" data-testid="child-username-error"></span>
+        </div>
+        <div class="field mb-2">
+          <label for="child-password">Password <span class="req">*</span></label>
+          <input type="password" id="child-password" name="childPassword" class="form-control" placeholder="Child@123"
+                 data-testid="child-password" aria-label="Child window password">
+          <span class="error-msg" id="child-password-error" data-testid="child-password-error"></span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" type="submit" id="child-login-button" data-testid="child-login-button">Login</button>
+          <button class="btn btn-secondary" type="reset" data-testid="child-login-reset">Reset</button>
+        </div>
+      </form>
+
+      <h3 class="mt-3">Counter</h3>
+      <div class="flex-center">
+        <button class="btn btn-sm btn-secondary" type="button" id="child-counter-button" data-testid="child-counter-button">
+          Increment counter
+        </button>
+        <span class="badge badge-primary">Count: <strong id="child-counter-value" data-testid="child-counter-value">0</strong></span>
+      </div>
+
+      <div class="result-box mt-2" id="child-two-result" data-testid="child-two-result" role="status" aria-live="polite">
+        No action yet in Child Window Two.
+      </div>
+
+      <div class="btn-group mt-2">
+        <button class="btn btn-danger" type="button" id="close-window-two" data-testid="close-window-two">Close this window</button>
+        <a class="btn btn-ghost" href="../windows.html" data-testid="back-to-windows-two">Back to the Windows module</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const result = document.getElementById('child-two-result');
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+        const payload = { athChildMessage: true, from: 'child-window-2', message: text, time: new Date().toISOString() };
+        try { if (window.opener) window.opener.postMessage(payload, '*'); } catch (e) { /* ignore */ }
+        try { localStorage.setItem('ath_child_message', JSON.stringify(payload)); } catch (e) { /* ignore */ }
+      }
+
+      document.getElementById('child-login-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const u = document.getElementById('child-username');
+        const p = document.getElementById('child-password');
+        const ue = document.getElementById('child-username-error');
+        const pe = document.getElementById('child-password-error');
+        let ok = true;
+
+        if (!u.value.trim()) { ue.textContent = 'Username is required'; u.classList.add('is-invalid'); ok = false; }
+        else { ue.textContent = ''; u.classList.remove('is-invalid'); }
+        if (!p.value) { pe.textContent = 'Password is required'; p.classList.add('is-invalid'); ok = false; }
+        else { pe.textContent = ''; p.classList.remove('is-invalid'); }
+        if (!ok) { report('Child window login failed: required fields are empty.', 'error'); return; }
+
+        if (u.value.trim() === 'child' && p.value === 'Child@123') {
+          report('Child window login successful for user "child".', 'success');
+        } else {
+          report('Child window login failed: invalid username or password.', 'error');
+        }
+      });
+
+      let count = 0;
+      document.getElementById('child-counter-button').addEventListener('click', function () {
+        count++;
+        document.getElementById('child-counter-value').textContent = String(count);
+        report('Counter in Child Window Two is now ' + count + '.', 'info');
+      });
+
+      document.getElementById('close-window-two').addEventListener('click', function () {
+        window.close();
+        setTimeout(function () {
+          report('The browser did not allow window.close() — close the tab manually.', 'warning');
+        }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

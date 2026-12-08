@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Scroll | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>body { background: transparent; padding: 1rem; }</style>
+</head>
+<body data-testid="frame-scroll-body">
+  <h3 id="frame-scroll-heading" data-testid="frame-scroll-heading">Frame 4 — Scrollable content inside an iFrame</h3>
+  <p class="text-small text-muted">
+    Frame id <code class="inline-code">scroll-frame</code>. The target button is at the very bottom —
+    scroll inside the frame (or call <code class="inline-code">scrollIntoView()</code>) to reach it.
+  </p>
+
+  <div id="frame-scroll-content"></div>
+
+  <div class="alert alert-info" id="frame-bottom-marker" data-testid="frame-bottom-marker">
+    You reached the bottom of the frame content.
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-sm btn-primary" type="button" id="frame-bottom-button" data-testid="frame-bottom-button">
+      Bottom button inside the frame
+    </button>
+    <button class="btn btn-sm btn-secondary" type="button" id="frame-scroll-top" data-testid="frame-scroll-top">
+      Scroll back to the top
+    </button>
+  </div>
+
+  <div class="result-box mt-2" id="frame-scroll-result" data-testid="frame-scroll-result" role="status" aria-live="polite">
+    The bottom button has not been clicked yet.
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      // Generate filler paragraphs so that the frame really needs scrolling.
+      const host = document.getElementById('frame-scroll-content');
+      let html = '';
+      for (let i = 1; i <= 18; i++) {
+        html += '<p id="frame-paragraph-' + i + '" data-testid="frame-paragraph-' + i + '">'
+          + 'Paragraph ' + i + ' inside the scrollable frame. Keep scrolling to reach the bottom button.</p>';
+      }
+      host.innerHTML = html;
+
+      const result = document.getElementById('frame-scroll-result');
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+        try {
+          window.parent.postMessage({ athFrameMessage: true, frame: 'scroll-frame', text: text }, '*');
+        } catch (e) { /* ignore */ }
+      }
+
+      document.getElementById('frame-bottom-button').addEventListener('click', function () {
+        report('Bottom button inside the scrolling frame was clicked successfully.', 'success');
+      });
+      document.getElementById('frame-scroll-top').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        report('Scrolled back to the top of the frame.', 'info');
+      });
+    })();
+  </script>
+</body>
+</html>

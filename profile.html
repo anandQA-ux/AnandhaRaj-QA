@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-page="profile" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice profile page with an editable profile form, change-password form and profile completion tracking.">
+  <title>My Profile | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="profile-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+
+      <div class="alert alert-warning hidden" id="session-warning" data-testid="session-warning" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div><strong>No active session.</strong> Redirecting you to the login page…</div>
+      </div>
+
+      <section class="profile-head" data-testid="profile-header">
+        <div class="avatar" id="profile-avatar" data-testid="profile-avatar" aria-hidden="true">TU</div>
+        <div style="flex:1;min-width:220px">
+          <h1 id="profile-display-name" data-testid="profile-display-name">Test User</h1>
+          <div class="meta">
+            <span>@<strong id="profile-username" data-testid="profile-username">testuser</strong></span>
+            <span>✉ <strong id="profile-email-display" data-testid="profile-email-display">test@example.com</strong></span>
+            <span>🧭 <strong id="profile-role-display" data-testid="profile-role-display">QA Automation Engineer</strong></span>
+          </div>
+        </div>
+        <div class="flex-center" style="gap:.5rem;flex-wrap:wrap">
+          <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)">
+            Profile completion: <strong id="profile-completion-badge" data-testid="profile-completion-badge">0%</strong>
+          </span>
+          <a class="btn btn-light btn-sm" href="dashboard.html" data-testid="back-to-dashboard">Back to dashboard</a>
+          <button class="btn btn-outline-light btn-sm" type="button" id="profile-logout" data-testid="profile-logout">Logout</button>
+        </div>
+      </section>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>What to practise here</h4>
+          <ul>
+            <li>Edit the profile, save it and confirm the values survive a page reload
+                (<code class="inline-code">localStorage → ath_profile</code>).</li>
+            <li>Change the password: the old password must be <code class="inline-code">Test@123</code>,
+                the new one must be strong and must match the confirmation.</li>
+            <li>Upload an avatar image (JPG/PNG only, maximum 1 MB) and watch the preview appear.</li>
+            <li>Watch the profile-completion percentage rise as you fill in optional fields.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> saving shows the toast “Profile updated
+            successfully” and the header above reflects the new values immediately.</span>
+        </div>
+      </div>
+
+      <div class="grid split-grid">
+        <div>
+          <!-- EDIT PROFILE -->
+          <section class="section" data-testid="edit-profile-section">
+            <div class="section-head">
+              <div><h2>Edit profile</h2><p>All changes are stored locally in your browser only.</p></div>
+              <span class="badge badge-primary" id="profile-dirty-badge" data-testid="profile-dirty-badge">No unsaved changes</span>
+            </div>
+
+            <div class="error-summary hidden" id="profile-error-summary" data-testid="profile-error-summary"></div>
+
+            <form id="profile-form" novalidate data-testid="profile-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profile-first-name">First name <span class="req">*</span></label>
+                  <input type="text" id="profile-first-name" name="firstName" class="form-control"
+                         data-testid="profile-first-name" aria-label="First name" maxlength="20">
+                  <span class="error-msg" id="profile-first-name-error" data-testid="profile-first-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="profile-last-name">Last name <span class="req">*</span></label>
+                  <input type="text" id="profile-last-name" name="lastName" class="form-control"
+                         data-testid="profile-last-name" aria-label="Last name" maxlength="20">
+                  <span class="error-msg" id="profile-last-name-error" data-testid="profile-last-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="profile-email">Email <span class="req">*</span></label>
+                  <input type="email" id="profile-email" name="email" class="form-control"
+                         data-testid="profile-email" aria-label="Email">
+                  <span class="error-msg" id="profile-email-error" data-testid="profile-email-error"></span>
+                </div>
+                <div class="field">
+                  <label for="profile-phone">Phone</label>
+                  <input type="tel" id="profile-phone" name="phone" class="form-control" maxlength="10"
+                         data-testid="profile-phone" aria-label="Phone number">
+                  <span class="error-msg" id="profile-phone-error" data-testid="profile-phone-error"></span>
+                </div>
+                <div class="field">
+                  <label for="profile-role">Role</label>
+                  <select id="profile-role" name="role" class="form-control" data-testid="profile-role" aria-label="Role">
+                    <option>QA Automation Engineer</option>
+                    <option>Manual Test Engineer</option>
+                    <option>SDET</option>
+                    <option>Test Lead</option>
+                    <option>Student / Learner</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profile-experience">Experience:
+                    <strong><span id="profile-experience-output" data-testid="profile-experience-output">2</span> years</strong></label>
+                  <input type="range" id="profile-experience" name="experience" min="0" max="25" value="2"
+                         data-output="profile-experience-output" data-testid="profile-experience"
+                         aria-label="Years of experience">
+                </div>
+                <div class="field">
+                  <label for="profile-country">Country</label>
+                  <select id="profile-country" name="country" class="form-control" data-testid="profile-country" aria-label="Country">
+                    <option value="">-- Select country --</option>
+                    <option value="India">India</option>
+                    <option value="United States">United States</option>
+                    <option value="Australia">Australia</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profile-state">State</label>
+                  <select id="profile-state" name="state" class="form-control" disabled
+                          data-testid="profile-state" aria-label="State">
+                    <option value="">-- Select country first --</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profile-city">City</label>
+                  <select id="profile-city" name="city" class="form-control" disabled
+                          data-testid="profile-city" aria-label="City">
+                    <option value="">-- Select state first --</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profile-avatar-upload">Profile picture <span class="hint">(JPG / PNG, max 1 MB)</span></label>
+                  <input type="file" id="profile-avatar-upload" class="form-control" accept=".jpg,.jpeg,.png"
+                         data-testid="profile-avatar-upload" aria-label="Profile picture upload">
+                  <span class="error-msg" id="profile-avatar-upload-error" data-testid="profile-avatar-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label for="profile-bio">Short bio</label>
+                  <textarea id="profile-bio" name="bio" class="form-control" rows="3" data-counter="200"
+                            placeholder="Tell us what you are practising" data-testid="profile-bio"
+                            aria-label="Short bio" maxlength="200"></textarea>
+                </div>
+                <div class="field span-2">
+                  <fieldset style="border:0;padding:0;margin:0">
+                    <legend class="form-label">Notification preferences</legend>
+                    <div class="check-inline-group">
+                      <label class="check"><input type="checkbox" id="pref-email" data-testid="pref-email"> Email updates</label>
+                      <label class="check"><input type="checkbox" id="pref-tips" data-testid="pref-tips"> Weekly practice tips</label>
+                      <label class="check"><input type="checkbox" id="pref-reports" data-testid="pref-reports"> Progress reports</label>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="profile-save" data-testid="profile-save">Save profile</button>
+                <button class="btn btn-secondary" type="button" id="profile-cancel" data-testid="profile-cancel">Discard changes</button>
+                <button class="btn btn-ghost" type="button" id="profile-reset-storage" data-testid="profile-reset-storage">Reset profile data</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="profile-result" data-testid="profile-result" role="status" aria-live="polite">
+              Profile not saved in this session yet.
+            </div>
+          </section>
+
+          <!-- CHANGE PASSWORD -->
+          <section class="section" id="change-password" data-testid="change-password-section">
+            <div class="section-head">
+              <div><h2>Change password</h2>
+                <p>Current password for the demo account: <code class="inline-code">Test@123</code></p></div>
+            </div>
+
+            <div class="error-summary hidden" id="password-error-summary" data-testid="password-error-summary"></div>
+
+            <form id="password-form" novalidate data-testid="password-form" autocomplete="off">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="current-password">Current password <span class="req">*</span></label>
+                  <div class="input-group">
+                    <input type="password" id="current-password" name="currentPassword" class="form-control"
+                           data-testid="current-password" aria-label="Current password">
+                    <button class="input-btn" type="button" data-toggle-password="current-password"
+                            data-testid="toggle-current-password" aria-label="Show current password"></button>
+                  </div>
+                  <span class="error-msg" id="current-password-error" data-testid="current-password-error"></span>
+                </div>
+                <div class="field">
+                  <label for="new-password">New password <span class="req">*</span></label>
+                  <div class="input-group">
+                    <input type="password" id="new-password" name="newPassword" class="form-control"
+                           data-testid="new-password" aria-label="New password" aria-describedby="new-password-hint">
+                    <button class="input-btn" type="button" data-toggle-password="new-password"
+                            data-testid="toggle-new-password" aria-label="Show new password"></button>
+                  </div>
+                  <div class="strength" id="new-password-strength" data-testid="new-password-strength"><span></span></div>
+                  <span class="hint" id="new-password-hint">8+ characters with upper case, lower case, a number and a symbol</span>
+                  <span class="error-msg" id="new-password-error" data-testid="new-password-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label for="confirm-new-password">Confirm new password <span class="req">*</span></label>
+                  <div class="input-group">
+                    <input type="password" id="confirm-new-password" name="confirmNewPassword" class="form-control"
+                           data-testid="confirm-new-password" aria-label="Confirm new password">
+                    <button class="input-btn" type="button" data-toggle-password="confirm-new-password"
+                            data-testid="toggle-confirm-password" aria-label="Show confirm password"></button>
+                  </div>
+                  <span class="error-msg" id="confirm-new-password-error" data-testid="confirm-new-password-error"></span>
+                </div>
+              </div>
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="password-submit" data-testid="password-submit">Update password</button>
+                <button class="btn btn-secondary" type="reset" data-testid="password-reset">Clear</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="password-result" data-testid="password-result" role="status" aria-live="polite">
+              Password not changed in this session.
+            </div>
+          </section>
+        </div>
+
+        <!-- SIDE COLUMN -->
+        <aside>
+          <section class="section" data-testid="avatar-preview-section">
+            <h3 style="font-size:1.02rem">Avatar preview</h3>
+            <div id="avatar-preview-host" data-testid="avatar-preview-host" class="text-center">
+              <div class="avatar" style="background:var(--brand-gradient);color:#fff;margin-inline:auto"
+                   id="avatar-preview-initials">TU</div>
+              <p class="text-small text-muted mt-1 mb-0">No image uploaded — initials are used as a placeholder.</p>
+            </div>
+          </section>
+
+          <section class="section" data-testid="profile-completion-section">
+            <h3 style="font-size:1.02rem">Profile completion</h3>
+            <div class="ring" id="profile-ring" data-testid="profile-ring" style="--p:0"
+                 role="img" aria-label="Profile completion percentage">
+              <span id="profile-ring-value" data-testid="profile-ring-value">0%</span>
+            </div>
+            <ul class="text-small mt-2" id="profile-checklist" data-testid="profile-checklist"
+                style="list-style:none;padding:0;margin:0"></ul>
+          </section>
+
+          <section class="section" data-testid="stored-profile-section">
+            <h3 style="font-size:1.02rem">Stored profile JSON</h3>
+            <p class="text-small text-muted">Read from <code class="inline-code">localStorage → ath_profile</code>.</p>
+            <pre class="storage-view" id="profile-json" data-testid="profile-json" style="margin:0"></pre>
+          </section>
+        </aside>
+      </div>
+
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

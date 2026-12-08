@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-page="shadow-dom" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shadow DOM practice with open shadow roots: text field, button, checkbox, dropdown, nested component and a complete shadow form.">
+  <title>Shadow DOM Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="shadow-dom-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Six custom elements built with open Shadow DOM — including a nested shadow root and a complete form. XPath cannot cross a shadow boundary, so these need shadowRoot access or piercing selectors."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/></svg>
+        <div>
+          <h4>Everything below lives inside a Shadow DOM</h4>
+          <p class="text-small">The controls on this page are <strong>not</strong> in the main document tree.
+            Each custom element hosts an <code class="inline-code">open</code> shadow root, so you can reach inside —
+            but only with the right API:</p>
+          <ul>
+            <li><strong>Selenium 4:</strong>
+                <code class="inline-code">driver.findElement(By.css("shadow-input-field")).getShadowRoot().findElement(By.css("input"))</code></li>
+            <li><strong>Selenium (JS executor):</strong>
+                <code class="inline-code">js.executeScript("return arguments[0].shadowRoot.querySelector('input')", host)</code></li>
+            <li><strong>Playwright:</strong> selectors pierce shadow DOM automatically —
+                <code class="inline-code">page.locator('shadow-input-field input').fill('hello')</code></li>
+            <li><strong>Cypress:</strong> <code class="inline-code">cy.get('shadow-input-field').shadow().find('input')</code></li>
+            <li><strong>XPath:</strong> not possible — it stops at the shadow boundary.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> every shadow component reports its value both inside
+            the component and in the light-DOM result box beside it (using custom events).</span>
+        </div>
+      </div>
+
+      <!-- 1 · SHADOW TEXT FIELD -->
+      <section class="section" data-testid="shadow-input-section">
+        <div class="section-head">
+          <div><h2>1 · Shadow DOM text field</h2>
+            <p>Host: <code class="inline-code">&lt;shadow-input-field id="shadow-input-host"&gt;</code> ·
+               inner input id: <code class="inline-code">shadow-inner-input</code></p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="shadow-host-wrap">
+          <shadow-input-field id="shadow-input-host" data-testid="shadow-input-host"
+                              label="Your automation tool" placeholder="Type inside the shadow root"></shadow-input-field>
+        </div>
+        <div class="btn-group mt-2">
+          <button class="btn btn-sm btn-secondary" type="button" id="read-shadow-input" data-testid="read-shadow-input">
+            Read the shadow value from the main page
+          </button>
+        </div>
+        <div class="result-box mt-2" id="shadow-input-result" data-testid="shadow-input-result">No shadow input value yet.</div>
+      </section>
+
+      <!-- 2 · SHADOW BUTTON -->
+      <section class="section" data-testid="shadow-button-section">
+        <div class="section-head">
+          <div><h2>2 · Shadow DOM button</h2>
+            <p>Host: <code class="inline-code">&lt;shadow-click-button&gt;</code> — it dispatches a composed custom event.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="shadow-host-wrap">
+          <shadow-click-button id="shadow-button-host" data-testid="shadow-button-host"
+                               label="Click me inside the shadow root"></shadow-click-button>
+        </div>
+        <div class="result-box mt-2" id="shadow-button-result" data-testid="shadow-button-result">Shadow button not clicked yet.</div>
+      </section>
+
+      <!-- 3 · SHADOW CHECKBOX + DROPDOWN -->
+      <section class="section" data-testid="shadow-controls-section">
+        <div class="section-head">
+          <div><h2>3 &amp; 4 · Shadow DOM checkbox and dropdown</h2>
+            <p>A checkbox and a native <code class="inline-code">&lt;select&gt;</code>, both inside shadow roots.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="shadow-host-wrap">
+            <shadow-check-box id="shadow-checkbox-host" data-testid="shadow-checkbox-host"
+                              label="Enable shadow notifications"></shadow-check-box>
+          </div>
+          <div class="shadow-host-wrap">
+            <shadow-drop-down id="shadow-dropdown-host" data-testid="shadow-dropdown-host"
+                              label="Shadow environment"></shadow-drop-down>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="shadow-controls-result" data-testid="shadow-controls-result">
+          No shadow checkbox or dropdown interaction yet.
+        </div>
+      </section>
+
+      <!-- 5 · NESTED SHADOW DOM -->
+      <section class="section" data-testid="nested-shadow-section">
+        <div class="section-head">
+          <div><h2>5 · Nested Shadow DOM</h2>
+            <p><code class="inline-code">&lt;shadow-outer-card&gt;</code> contains
+               <code class="inline-code">&lt;shadow-inner-badge&gt;</code> — two shadow roots to pierce.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="shadow-host-wrap">
+          <shadow-outer-card id="shadow-outer-host" data-testid="shadow-outer-host"></shadow-outer-card>
+        </div>
+        <div class="btn-group mt-2">
+          <button class="btn btn-sm btn-secondary" type="button" id="read-nested-shadow" data-testid="read-nested-shadow">
+            Read the nested badge text
+          </button>
+        </div>
+        <div class="result-box mt-2" id="nested-shadow-result" data-testid="nested-shadow-result">Nested value not read yet.</div>
+      </section>
+
+      <!-- 6 · SHADOW FORM -->
+      <section class="section" data-testid="shadow-form-section">
+        <div class="section-head">
+          <div><h2>6 · Complete form inside a Shadow DOM</h2>
+            <p>Username, password, role and terms — with validation that runs inside the component.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+        <div class="shadow-host-wrap">
+          <shadow-login-form id="shadow-form-host" data-testid="shadow-form-host"></shadow-login-form>
+        </div>
+        <div class="result-box mt-2" id="shadow-form-result" data-testid="shadow-form-result" role="status" aria-live="polite">
+          Shadow form not submitted yet.
+        </div>
+        <span class="expected"><strong>Expected result:</strong> submitting with
+          <code class="inline-code">shadowuser / Shadow@123</code> shows “Shadow login successful”; anything else
+          shows a red error inside the shadow root.</span>
+      </section>
+
+      <!-- CONSOLE HELPERS -->
+      <section class="section" data-testid="shadow-console-section">
+        <div class="section-head">
+          <div><h2>Console snippets you can paste into DevTools</h2>
+            <p>Handy while you are learning how the boundary behaves.</p></div>
+        </div>
+        <pre class="code-block" data-testid="shadow-snippets">// 1) Reach the input inside the first component
+document.querySelector('#shadow-input-host').shadowRoot.querySelector('input').value = 'Playwright';
+
+// 2) Click the shadow button
+document.querySelector('#shadow-button-host').shadowRoot.querySelector('button').click();
+
+// 3) Two levels deep (nested shadow roots)
+document.querySelector('#shadow-outer-host')
+        .shadowRoot.querySelector('shadow-inner-badge')
+        .shadowRoot.querySelector('span').textContent;
+
+// 4) Fill and submit the shadow form
+const f = document.querySelector('#shadow-form-host').shadowRoot;
+f.querySelector('#shadow-username').value = 'shadowuser';
+f.querySelector('#shadow-password').value = 'Shadow@123';
+f.querySelector('#shadow-terms').checked = true;
+f.querySelector('#shadow-submit').click();</pre>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/shadow-dom.js"></script>
+</body>
+</html>

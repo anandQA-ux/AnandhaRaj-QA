@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-page="dashboard" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Post-login dashboard showing the practice user profile, learning progress, notifications and recent actions.">
+  <title>Dashboard | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="dashboard-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+
+      <!-- Shown only when no session exists -->
+      <div class="alert alert-warning hidden" id="session-warning" data-testid="session-warning" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div><strong>No active session.</strong> Redirecting you to the login page…</div>
+      </div>
+
+      <!-- PROFILE HEADER -->
+      <section class="profile-head" data-testid="dashboard-header">
+        <div class="avatar" id="dashboard-avatar" data-testid="dashboard-avatar" aria-hidden="true">TU</div>
+        <div style="flex:1;min-width:220px">
+          <h1>Welcome back, <span id="welcome-name" data-testid="welcome-name">testuser</span></h1>
+          <div class="meta">
+            <span>✉ <strong id="dashboard-email" data-testid="dashboard-email">test@example.com</strong></span>
+            <span>🧭 <strong id="dashboard-role" data-testid="dashboard-role">QA Automation Engineer</strong></span>
+            <span>🕒 Last login: <strong id="dashboard-last-login" data-testid="dashboard-last-login">—</strong></span>
+          </div>
+        </div>
+        <div class="flex-center" style="gap:.5rem;flex-wrap:wrap">
+          <div class="notif-wrap" id="notification-wrap">
+            <button class="icon-btn" type="button" id="notification-button" data-testid="notification-button"
+                    aria-label="Open notifications" aria-expanded="false" aria-haspopup="true"
+                    style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff;position:relative">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              <span class="notif-dot hidden" id="notification-dot" data-testid="notification-dot"></span>
+            </button>
+            <div class="notif-list" id="notification-list" data-testid="notification-list" role="menu"></div>
+          </div>
+          <button class="icon-btn" type="button" id="dashboard-theme" data-role="theme-toggle"
+                  data-testid="dashboard-theme-toggle" aria-label="Toggle theme"
+                  style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff"></button>
+          <a class="btn btn-light btn-sm" href="profile.html" data-testid="dashboard-edit-profile">Edit profile</a>
+          <button class="btn btn-outline-light btn-sm" type="button" id="dashboard-logout" data-testid="logout-button">Logout</button>
+        </div>
+      </section>
+
+      <!-- STAT TILES -->
+      <section class="grid grid-4 mb-3" id="dashboard-tiles" data-testid="dashboard-tiles"></section>
+
+      <div class="grid split-grid">
+        <div>
+          <!-- MODULE PROGRESS -->
+          <section class="section" data-testid="module-progress-section">
+            <div class="section-head">
+              <div><h2>Module progress</h2>
+                <p>Completed modules are the ones you have opened at least once — visit a module to update this list.</p></div>
+              <button class="btn btn-sm btn-secondary" type="button" id="refresh-dashboard" data-testid="refresh-dashboard">Refresh</button>
+            </div>
+
+            <div class="tabs" data-tabs data-tabs-scope="progress-panels" role="tablist" aria-label="Module progress">
+              <button class="tab-btn active" type="button" data-tab="completed-panel" id="tab-completed"
+                      data-testid="tab-completed" aria-selected="true">Completed modules</button>
+              <button class="tab-btn" type="button" data-tab="pending-panel" id="tab-pending"
+                      data-testid="tab-pending" aria-selected="false">Pending modules</button>
+            </div>
+            <div id="progress-panels">
+              <div class="tab-panel active" id="completed-panel" role="tabpanel" aria-labelledby="tab-completed">
+                <div class="table-wrap">
+                  <table class="data-table striped" id="completed-modules-table" data-testid="completed-modules-table">
+                    <thead><tr><th>Module</th><th>Level</th><th>Visits</th><th>Last opened</th><th>Open</th></tr></thead>
+                    <tbody id="completed-modules-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-panel" id="pending-panel" role="tabpanel" aria-labelledby="tab-pending">
+                <div class="table-wrap">
+                  <table class="data-table striped" id="pending-modules-table" data-testid="pending-modules-table">
+                    <thead><tr><th>Module</th><th>Level</th><th>What you will practise</th><th>Open</th></tr></thead>
+                    <tbody id="pending-modules-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RECENT ORDERS / ACTIVITY -->
+          <section class="section" data-testid="recent-activity-section">
+            <div class="section-head">
+              <div><h2>Recent actions</h2>
+                <p>Built from your own localStorage / sessionStorage data — logins, registrations, orders and visits.</p></div>
+              <button class="btn btn-sm btn-ghost" type="button" id="clear-activity" data-testid="clear-activity">Clear activity data</button>
+            </div>
+            <ul class="timeline" id="activity-timeline" data-testid="activity-timeline"></ul>
+          </section>
+        </div>
+
+        <!-- SIDE COLUMN -->
+        <aside>
+          <section class="section" data-testid="profile-completion-section">
+            <h3 style="font-size:1.02rem">Profile completion</h3>
+            <div class="ring" id="completion-ring" data-testid="completion-ring" style="--p:0"
+                 role="img" aria-label="Profile completion percentage">
+              <span id="completion-value" data-testid="completion-value">0%</span>
+            </div>
+            <ul class="text-small mt-2" id="completion-checklist" data-testid="completion-checklist"
+                style="list-style:none;padding:0;margin:0"></ul>
+            <a class="btn btn-sm btn-primary btn-block mt-2" href="profile.html" data-testid="complete-profile-button">
+              Complete your profile
+            </a>
+          </section>
+
+          <section class="section" data-testid="quick-actions-section">
+            <h3 style="font-size:1.02rem">Quick actions</h3>
+            <div class="flex-col">
+              <a class="btn btn-sm btn-secondary" href="profile.html#change-password" data-testid="change-password-button">Change password</a>
+              <a class="btn btn-sm btn-secondary" href="tables.html" data-testid="goto-tables">Practise the employee table</a>
+              <a class="btn btn-sm btn-secondary" href="ecommerce.html" data-testid="goto-ecommerce">Continue the shopping flow</a>
+              <a class="btn btn-sm btn-secondary" href="challenges.html" data-testid="goto-challenges">Open the 20 challenges</a>
+              <button class="btn btn-sm btn-primary" type="button" id="download-progress" data-testid="download-progress">
+                Download my progress (.json)
+              </button>
+            </div>
+          </section>
+
+          <section class="section" data-testid="session-section">
+            <h3 style="font-size:1.02rem">Session details</h3>
+            <div class="table-wrap">
+              <table class="data-table compact bordered" data-testid="session-table">
+                <tbody id="session-table-body"></tbody>
+              </table>
+            </div>
+            <button class="btn btn-sm btn-danger btn-block mt-2" type="button" id="expire-session"
+                    data-testid="expire-session">Simulate session expiry</button>
+          </section>
+        </aside>
+      </div>
+
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

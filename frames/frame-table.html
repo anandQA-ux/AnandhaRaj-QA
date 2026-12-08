@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Table | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>body { background: transparent; padding: 1rem; }</style>
+</head>
+<body data-testid="frame-table-body">
+  <h3 id="frame-table-heading" data-testid="frame-table-heading">Frame 3 — Table inside an iFrame</h3>
+  <p class="text-small text-muted">
+    Frame id <code class="inline-code">table-frame</code>, name <code class="inline-code">tableFrame</code>.
+    Click a row to select it.
+  </p>
+
+  <div class="table-wrap">
+    <table class="data-table striped" id="frame-employee-table" data-testid="frame-employee-table">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr data-row-id="FR-01" data-testid="frame-row-FR-01"><td>FR-01</td><td>Priya Sharma</td><td>QA</td><td><span class="status-pill active">Active</span></td></tr>
+        <tr data-row-id="FR-02" data-testid="frame-row-FR-02"><td>FR-02</td><td>Rahul Verma</td><td>QA</td><td><span class="status-pill active">Active</span></td></tr>
+        <tr data-row-id="FR-03" data-testid="frame-row-FR-03"><td>FR-03</td><td>Sara Ali</td><td>Engineering</td><td><span class="status-pill onleave">On Leave</span></td></tr>
+        <tr data-row-id="FR-04" data-testid="frame-row-FR-04"><td>FR-04</td><td>Meera Raj</td><td>Human Resources</td><td><span class="status-pill inactive">Inactive</span></td></tr>
+        <tr data-row-id="FR-05" data-testid="frame-row-FR-05"><td>FR-05</td><td>Arun Kumar</td><td>Finance</td><td><span class="status-pill active">Active</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="btn-group mt-2">
+    <button class="btn btn-xs btn-secondary" type="button" id="frame-count-rows" data-testid="frame-count-rows">Count rows</button>
+    <button class="btn btn-xs btn-secondary" type="button" id="frame-read-last-row" data-testid="frame-read-last-row">Read last row</button>
+  </div>
+
+  <div class="result-box mt-2" id="frame-table-result" data-testid="frame-table-result" role="status" aria-live="polite">
+    No row selected inside this frame.
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const result = document.getElementById('frame-table-result');
+      const rows = Array.prototype.slice.call(document.querySelectorAll('#frame-employee-table tbody tr'));
+
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+        try {
+          window.parent.postMessage({ athFrameMessage: true, frame: 'table-frame', text: text }, '*');
+        } catch (e) { /* ignore */ }
+      }
+
+      rows.forEach(function (row) {
+        row.style.cursor = 'pointer';
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('selected'); });
+          row.classList.add('selected');
+          const cells = Array.prototype.slice.call(row.querySelectorAll('td')).map(function (td) {
+            return td.textContent.trim();
+          });
+          report('Selected row inside the frame: ' + cells.join(' · '), 'success');
+        });
+      });
+
+      document.getElementById('frame-count-rows').addEventListener('click', function () {
+        report('The table inside this frame has ' + rows.length + ' data rows.', 'info');
+      });
+
+      document.getElementById('frame-read-last-row').addEventListener('click', function () {
+        const last = rows[rows.length - 1];
+        const cells = Array.prototype.slice.call(last.querySelectorAll('td')).map(function (td) {
+          return td.textContent.trim();
+        });
+        report('Last row: ' + cells.join(' · '), 'info');
+      });
+    })();
+  </script>
+</body>
+</html>

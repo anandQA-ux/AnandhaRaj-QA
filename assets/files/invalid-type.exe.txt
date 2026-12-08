@@ -1,0 +1,20 @@
+DOUBLE-EXTENSION PRACTICE FILE
+==============================
+This is a plain text file whose name contains a misleading ".exe" segment:
+
+  invalid-type.exe.txt
+
+It is completely harmless — it contains only this text and no executable code.
+
+Why it exists
+-------------
+File-type validation is often implemented by reading only the LAST extension.
+Upload this file on upload-download.html and observe that it is accepted as a
+.txt file even though the name mentions ".exe".
+
+Assertion to practise
+---------------------
+Assert that the file row status badge reads "Ready" (accepted), and then decide
+whether your application under test should reject names like this. In a real
+product you would validate the MIME type and the final extension, and you would
+never trust the file name alone.

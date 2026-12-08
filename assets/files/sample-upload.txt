@@ -1,0 +1,23 @@
+SAMPLE UPLOAD FILE — Automation Testing Practice Hub
+====================================================
+Use this file whenever a practice page asks you to upload a .txt file.
+
+Selenium (Java)
+  driver.findElement(By.id("upload-input"))
+        .sendKeys("C:\\path\\to\\automation-testing-practice-hub\\assets\\files\\sample-upload.txt");
+
+Playwright (TypeScript)
+  await page.setInputFiles('#upload-input', 'assets/files/sample-upload.txt');
+
+Cypress
+  cy.get('#upload-input').selectFile('assets/files/sample-upload.txt');
+
+Expected result
+  The file is accepted, the file row shows "sample-upload.txt", the size in
+  bytes and the type "text/plain", and the Upload button becomes enabled.
+
+Fictional payload
+  order-id=ORD-778123
+  customer=Test User
+  items=3
+  total=113.97

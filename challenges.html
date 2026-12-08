@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-page="challenges" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Twenty guided automation challenges covering tricky locators, waits, frames, tabs, alerts, uploads, drag and drop and Shadow DOM.">
+  <title>Automation Challenges | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="challenges-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Twenty self-contained challenges. Each one has the practice element, the task, a hint, and a Show Answer button with both a CSS selector and an XPath."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
+        <div>
+          <h4>How to use the challenge list</h4>
+          <ul>
+            <li>Write your own locator first, run it in DevTools
+                (<code class="inline-code">$$("css")</code> or <code class="inline-code">$x("xpath")</code>),
+                and only then press <em>Show answer</em>.</li>
+            <li>Interact with the element in the challenge — most of them confirm success in their own result line.</li>
+            <li>Tick <em>Mark as solved</em> to track progress; it is saved in
+                <code class="inline-code">localStorage → ath_challenge_progress</code>.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> the progress bar below reaches 20 / 20 when every
+            challenge is marked as solved.</span>
+        </div>
+      </div>
+
+      <section class="section" data-testid="challenge-progress-section">
+        <div class="section-head">
+          <div><h2>Challenge progress</h2>
+            <p>Solved challenges are remembered between visits.</p></div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-secondary" type="button" id="reveal-all-answers" data-testid="reveal-all-answers">Reveal all answers</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="reset-challenges" data-testid="reset-challenges">Reset progress</button>
+          </div>
+        </div>
+        <div class="flex-between mb-1">
+          <strong class="text-small">Solved</strong>
+          <span class="text-small text-muted" id="challenge-progress-label" data-testid="challenge-progress-label">0 of 20</span>
+        </div>
+        <div class="progress" role="progressbar" aria-labelledby="challenge-progress-label"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="challenge-progress-meter">
+          <div class="progress-bar striped" id="challenge-progress-bar" data-testid="challenge-progress-bar"></div>
+        </div>
+      </section>
+
+      <div id="challenge-list" data-testid="challenge-list"></div>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/challenges.js"></script>
+</body>
+</html>

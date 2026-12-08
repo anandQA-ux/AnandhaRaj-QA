@@ -1,0 +1,34 @@
+AUTOMATION TESTING PRACTICE HUB — SAMPLE TEXT FILE
+==================================================
+
+Purpose
+-------
+This file ships with the project so you always have a small, safe text file
+available for upload and download practice. Nothing here is confidential and
+all data is fictional.
+
+Suggested exercises
+-------------------
+1. Upload this file on upload-download.html (section 1) and assert the file
+   name, size and type that appear in the file list.
+2. Download it with the anchor download link and verify that the file lands in
+   your configured browser download directory.
+3. Compare the downloaded copy with this original to prove the download
+   completed.
+
+Sample fictional data
+---------------------
+EMP1001 | Priya Sharma   | QA          | Chennai    | Active
+EMP1002 | Rahul Verma    | QA          | Bengaluru  | Active
+EMP1003 | Sara Ali       | Engineering | Hyderabad  | Active
+EMP1005 | Neha Gupta     | Product     | Pune       | On Leave
+EMP1010 | John Mathew    | HR          | Kochi      | Probation
+
+Demo credentials used across the site
+-------------------------------------
+Username : testuser
+Email    : test@example.com
+Password : Test@123
+Coupon   : AUTOMATION10 (10% discount)
+
+End of file.

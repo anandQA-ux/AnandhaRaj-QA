@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-page="elements" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice page containing text elements, buttons, links, inputs and selection controls with stable and unstable locators.">
+  <title>Basic Web Elements | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="elements-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Every common HTML control in one place — with a deliberate mix of clean, stable locators and messy, unstable ones for advanced practice."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>How this page is organised</h4>
+          <ul>
+            <li><strong>Sections 1–5</strong> contain clean elements: unique <code class="inline-code">id</code>,
+                <code class="inline-code">name</code>, <code class="inline-code">data-testid</code> and
+                <code class="inline-code">aria-label</code> on everything.</li>
+            <li><strong>Section 6</strong> is the “hard mode” area: dynamic IDs, duplicate classes, duplicate text,
+                deeply nested markup, changing attributes, padded text and elements with no ID at all.</li>
+            <li>Every interaction writes to the <em>Automation Event Log</em> at the bottom of the page.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> each control reports what happened in its own
+            result box, so you can assert on visible text instead of guessing.</span>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           1. TEXT ELEMENTS
+           ================================================================== -->
+      <section class="section" id="text-elements" data-testid="text-elements-section">
+        <div class="section-head">
+          <div><h2>1 · Text elements</h2>
+            <p>Headings, paragraphs, labels, spans, emphasis, tooltips, badges, hidden text and changing text.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="subsection">
+          <h4>Headings H1 – H6</h4>
+          <h1 id="heading-1" data-testid="heading-1">H1 · Automation Testing Practice Hub</h1>
+          <h2 id="heading-2" data-testid="heading-2">H2 · Practice Heading Level Two</h2>
+          <h3 id="heading-3" data-testid="heading-3">H3 · Practice Heading Level Three</h3>
+          <h4 id="heading-4" data-testid="heading-4">H4 · Practice Heading Level Four</h4>
+          <h5 id="heading-5" data-testid="heading-5">H5 · Practice Heading Level Five</h5>
+          <h6 id="heading-6" data-testid="heading-6">H6 · Practice Heading Level Six</h6>
+        </div>
+
+        <div class="subsection">
+          <h4>Paragraphs, labels, spans and emphasis</h4>
+          <p id="paragraph-1" data-testid="paragraph-1">
+            This is the first practice paragraph. It contains <strong id="strong-text" data-testid="strong-text">strong
+            (bold) text</strong>, <em id="italic-text" data-testid="italic-text">italic emphasised text</em>,
+            <u id="underline-text">underlined text</u> and a
+            <span id="span-highlight" class="badge badge-purple" data-testid="span-highlight">span element</span>.
+          </p>
+          <p id="paragraph-2" data-testid="paragraph-2">
+            The second paragraph is used for <code class="inline-code">contains()</code> practice:
+            locate me with <code class="inline-code">//p[contains(text(),'second paragraph')]</code>.
+          </p>
+          <label id="standalone-label" for="labelled-input" data-testid="standalone-label">Standalone label attached to an input</label>
+          <input type="text" id="labelled-input" name="labelledInput" class="form-control" style="max-width:320px"
+                 placeholder="This input is described by the label above" data-testid="labelled-input"
+                 aria-label="Input described by a standalone label">
+        </div>
+
+        <div class="subsection">
+          <h4>Tooltips, badges and hidden text</h4>
+          <p>
+            <span class="tip" id="tooltip-element" data-tip="This tooltip text appears on hover"
+                  data-testid="tooltip-element" tabindex="0" title="HTML title attribute tooltip">
+              Hover (or focus) me to see a tooltip
+            </span>
+          </p>
+          <div class="flex flex-wrap mb-2">
+            <span class="badge badge-primary" id="badge-new" data-testid="badge-new">New</span>
+            <span class="badge badge-success" id="badge-passed" data-testid="badge-passed">Passed</span>
+            <span class="badge badge-danger" id="badge-failed" data-testid="badge-failed">Failed</span>
+            <span class="badge badge-warning" id="badge-blocked" data-testid="badge-blocked">Blocked</span>
+            <span class="badge badge-info" id="badge-skipped" data-testid="badge-skipped">Skipped</span>
+          </div>
+
+          <p id="hidden-text" class="hidden" data-testid="hidden-text">
+            This text is hidden with display:none — getText() returns an empty string in Selenium.
+          </p>
+          <p id="visibility-hidden-text" style="visibility:hidden" data-testid="visibility-hidden-text">
+            This text uses visibility:hidden — it occupies space but is not visible.
+          </p>
+          <p id="sr-only-text" class="sr-only" data-testid="sr-only-text">
+            Screen-reader-only text: visible to assistive technology, invisible on screen.
+          </p>
+          <div style="max-height:44px;overflow:hidden;border:1px dashed var(--border-strong);border-radius:8px;padding:.5rem"
+               id="partially-visible-wrap" data-testid="partially-visible-wrap">
+            <p id="partially-visible-text" class="mb-0" data-testid="partially-visible-text">
+              This paragraph is only partially visible because its container clips the overflow. The first line is
+              readable, but the rest of this sentence is hidden below the fold of the box and needs scrolling
+              or an overflow-aware assertion to read completely.
+            </p>
+          </div>
+          <div class="btn-group mt-2">
+            <button class="btn btn-sm btn-secondary" type="button" id="reveal-hidden-text" data-testid="reveal-hidden-text">Reveal hidden text</button>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h4>Text with extra spaces &amp; duplicate text</h4>
+          <p id="spaced-text" data-testid="spaced-text">     Automation Testing Practice Hub     </p>
+          <p class="text-small text-muted">↑ the paragraph above has leading and trailing spaces — use
+            <code class="inline-code">normalize-space()</code>.</p>
+          <div class="flex flex-wrap">
+            <span class="badge" data-testid="duplicate-text">Duplicate Label</span>
+            <span class="badge" data-testid="duplicate-text">Duplicate Label</span>
+            <span class="badge" data-testid="duplicate-text">Duplicate Label</span>
+          </div>
+          <p class="text-small text-muted mt-1">Three identical spans — practise
+            <code class="inline-code">(//span[text()='Duplicate Label'])[2]</code> and
+            <code class="inline-code">position()</code>.</p>
+        </div>
+
+        <div class="subsection">
+          <h4>Dynamically changing text</h4>
+          <p>Current status:
+            <strong id="dynamic-text" data-testid="dynamic-text" aria-live="polite">Waiting to start…</strong></p>
+          <p class="text-small text-muted">Live clock: <span id="live-clock" data-testid="live-clock">--:--:--</span></p>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-primary" type="button" id="start-dynamic-text" data-testid="start-dynamic-text">Start text rotation</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="stop-dynamic-text" data-testid="stop-dynamic-text">Stop rotation</button>
+          </div>
+          <span class="expected"><strong>Expected result:</strong> the status text cycles through
+            <em>Queued → Running → Passed → Failed → Skipped</em> every 2 seconds while the rotation is active.</span>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           2. BUTTONS
+           ================================================================== -->
+      <section class="section" id="buttons-section" data-testid="buttons-section">
+        <div class="section-head">
+          <div><h2>2 · Buttons</h2>
+            <p>13 button variations including disabled, hidden, delayed, double-click-only and deeply nested buttons.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <form id="button-form" onsubmit="return false" data-testid="button-form">
+          <div class="field mb-2" style="max-width:320px">
+            <label for="button-form-input">Form field used by Submit / Reset</label>
+            <input type="text" id="button-form-input" name="formInput" class="form-control"
+                   placeholder="Type something, then Reset" data-testid="button-form-input" aria-label="Button form input">
+          </div>
+          <div class="btn-group" id="button-group" data-testid="button-group">
+            <button class="btn btn-primary" type="button" id="primary-button" name="primaryButton"
+                    data-testid="primary-button" aria-label="Primary button">Primary Button</button>
+            <button class="btn btn-secondary" type="button" id="secondary-button" name="secondaryButton"
+                    data-testid="secondary-button" aria-label="Secondary button">Secondary Button</button>
+            <button class="btn btn-success" type="submit" id="submit-button" name="submitButton"
+                    data-testid="submit-button" aria-label="Submit button">Submit</button>
+            <button class="btn btn-warning" type="reset" id="reset-button" name="resetButton"
+                    data-testid="reset-button" aria-label="Reset button">Reset</button>
+            <button class="btn btn-secondary" type="button" id="disabled-button" name="disabledButton"
+                    disabled data-testid="disabled-button" aria-label="Disabled button"
+                    title="This button is permanently disabled">Disabled Button</button>
+            <button class="btn btn-info" type="button" id="hidden-button" name="hiddenButton"
+                    style="display:none" data-testid="hidden-button" aria-label="Hidden button">Hidden Button</button>
+            <button class="btn btn-primary" type="button" id="icon-button" name="iconButton"
+                    data-testid="icon-button" aria-label="Icon only button" title="Icon button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="grid grid-2 mt-3">
+          <div class="subsection">
+            <h4>Duplicate button text</h4>
+            <p class="text-small">Three buttons share the visible text <strong>Save</strong> but have different IDs.
+               Use <code class="inline-code">position()</code>, the parent container or the data-testid.</p>
+            <div class="btn-group" id="duplicate-buttons" data-testid="duplicate-buttons">
+              <button class="btn btn-sm btn-secondary" type="button" id="save-draft" data-testid="save-1">Save</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="save-final" data-testid="save-2">Save</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="save-copy" data-testid="save-3">Save</button>
+            </div>
+            <div class="result-box mt-2" id="duplicate-result" data-testid="duplicate-result">No duplicate-text button clicked yet.</div>
+          </div>
+
+          <div class="subsection">
+            <h4>Delayed &amp; changing buttons</h4>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-primary" type="button" id="enable-after-five" data-testid="enable-after-five"
+                      disabled aria-label="Button that becomes enabled after five seconds">Enabled in 5s…</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="changing-label-button" data-testid="changing-label-button"
+                      aria-label="Button whose label changes on click">Click to change my label</button>
+              <button class="btn btn-sm btn-info" type="button" id="double-click-button" data-testid="double-click-button"
+                      aria-label="Button that only reacts to a double click">Double-click me only</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="restart-delayed-buttons" data-testid="restart-delayed-buttons">Restart delayed button</button>
+            </div>
+            <div class="result-box mt-2" id="button-result" data-testid="button-result">No delayed button interaction yet.</div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h4>Button inside nested div elements</h4>
+          <p class="text-small">Six levels of nesting with no IDs on the wrappers — practise
+            <code class="inline-code">descendant::</code> and long CSS chains.</p>
+          <div id="nested-wrapper" data-testid="nested-wrapper">
+            <div class="level"><div class="level"><div class="level"><div class="level"><div class="level">
+              <button class="btn btn-sm btn-primary" type="button" id="deep-nested-button"
+                      data-testid="deep-nested-button" aria-label="Deeply nested button">Deeply nested button</button>
+            </div></div></div></div></div>
+          </div>
+          <div class="result-box mt-2" id="nested-result" data-testid="nested-result">Nested button not clicked yet.</div>
+        </div>
+
+        <div class="subsection">
+          <h4>Button that appears after scrolling</h4>
+          <p class="text-small">Scroll inside the box below; the button is only rendered once the sentinel becomes visible.</p>
+          <div id="scroll-container" data-testid="scroll-container"
+               style="max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:1rem">
+            <p>Keep scrolling…</p><p>Still scrolling…</p><p>Almost there…</p><p>A little more…</p>
+            <p>Nearly at the bottom…</p><p>One more paragraph…</p>
+            <div id="scroll-sentinel" style="height:1px"></div>
+            <div id="scroll-button-slot" data-testid="scroll-button-slot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. LINKS
+           ================================================================== -->
+      <section class="section" id="links-section" data-testid="links-section">
+        <div class="section-head">
+          <div><h2>3 · Links</h2>
+            <p>Link text, partial link text, new-tab links, a controlled error page, downloads and image links.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Standard links</h4>
+            <ul style="line-height:2.1;padding-left:1.1rem">
+              <li><a href="index.html" id="normal-link" data-testid="normal-link">Home Page</a>
+                  — exact link text <code class="inline-code">Home Page</code></li>
+              <li><a href="tables.html" id="partial-text-link" data-testid="partial-text-link">Open the Employee Tables Module</a>
+                  — practise partial link text <code class="inline-code">Employee Tables</code></li>
+              <li><a href="forms.html" id="same-tab-link" target="_self" data-testid="same-tab-link">Forms module (same tab)</a></li>
+              <li><a href="pages/child-window-1.html" id="new-tab-link" target="_blank" rel="noopener"
+                     data-testid="new-tab-link">Child page (new tab)</a></li>
+              <li><a href="pages/error-page.html" id="broken-link" data-testid="broken-link"
+                     title="Controlled 404-style demo page">Broken-looking link (controlled error page)</a></li>
+              <li><a href="assets/files/sample-data.csv" id="download-link" download
+                     data-testid="download-link" title="Download a sample CSV file">Download sample CSV</a></li>
+              <li><a href="index.html" id="title-attribute-link" title="This link has a title attribute"
+                     data-testid="title-attribute-link">Link with a title attribute</a></li>
+              <li><a href="mailto:practice@example.com" id="mailto-link" data-testid="mailto-link">practice@example.com (mailto link)</a></li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h4>Duplicate link text &amp; dynamic links</h4>
+            <p class="text-small">Three links share the text <strong>Details</strong> but point to different modules.</p>
+            <div class="flex flex-wrap" id="duplicate-links" data-testid="duplicate-links">
+              <a href="tables.html" class="btn btn-sm btn-secondary" data-testid="details-tables">Details</a>
+              <a href="forms.html" class="btn btn-sm btn-secondary" data-testid="details-forms">Details</a>
+              <a href="alerts.html" class="btn btn-sm btn-secondary" data-testid="details-alerts">Details</a>
+            </div>
+
+            <h4 class="mt-3">Image link</h4>
+            <a href="ecommerce.html" id="image-link" data-testid="image-link" aria-label="Open the e-commerce module">
+              <img src="assets/images/product-1.svg" alt="Open the e-commerce practice module"
+                   style="width:120px;border-radius:12px;border:1px solid var(--border)">
+            </a>
+
+            <h4 class="mt-3">Dynamically generated link</h4>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-primary" type="button" id="generate-link" data-testid="generate-link">Generate a new link</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="clear-generated-links" data-testid="clear-generated-links">Clear generated links</button>
+            </div>
+            <div id="generated-links" class="mt-2" data-testid="generated-links"></div>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="link-result" data-testid="link-result">No link interaction recorded yet.</div>
+      </section>
+
+      <!-- ==================================================================
+           4. INPUT ELEMENTS
+           ================================================================== -->
+      <section class="section" id="inputs-section" data-testid="inputs-section">
+        <div class="section-head">
+          <div><h2>4 · Input elements</h2>
+            <p>Fifteen input types including hidden, read-only, disabled, max-length and delay-enabled inputs.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <form id="inputs-form" onsubmit="return false" data-testid="inputs-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="text-input">Text field</label>
+              <input type="text" id="text-input" name="textInput" class="form-control" placeholder="Enter any text"
+                     data-testid="text-input" aria-label="Text field" title="Plain text input">
+            </div>
+            <div class="field">
+              <label for="email-input">Email field</label>
+              <input type="email" id="email-input" name="emailInput" class="form-control" placeholder="name@example.com"
+                     data-testid="email-input" aria-label="Email field">
+            </div>
+            <div class="field">
+              <label for="password-input">Password field</label>
+              <div class="input-group">
+                <input type="password" id="password-input" name="passwordInput" class="form-control"
+                       placeholder="Enter a password" data-testid="password-input" aria-label="Password field">
+                <button class="input-btn" type="button" data-toggle-password="password-input"
+                        data-testid="elements-toggle-password" aria-label="Show password"></button>
+              </div>
+              <span class="hint">Values typed here are never written to the event log</span>
+            </div>
+            <div class="field">
+              <label for="number-input">Number field (1–100)</label>
+              <input type="number" id="number-input" name="numberInput" class="form-control" min="1" max="100" step="1"
+                     placeholder="42" data-testid="number-input" aria-label="Number field">
+            </div>
+            <div class="field">
+              <label for="search-input">Search field</label>
+              <input type="search" id="search-input" name="searchInput" class="form-control" placeholder="Search…"
+                     data-testid="search-input" aria-label="Search field">
+            </div>
+            <div class="field">
+              <label for="tel-input">Telephone field</label>
+              <input type="tel" id="tel-input" name="telInput" class="form-control" placeholder="+91 98765 43210"
+                     data-testid="tel-input" aria-label="Telephone field">
+            </div>
+            <div class="field">
+              <label for="url-input">URL field</label>
+              <input type="url" id="url-input" name="urlInput" class="form-control" placeholder="https://example.com"
+                     data-testid="url-input" aria-label="URL field">
+            </div>
+            <div class="field">
+              <label for="color-input">Colour input</label>
+              <div class="flex-center">
+                <input type="color" id="color-input" name="colorInput" value="#2563eb"
+                       data-testid="color-input" aria-label="Colour picker">
+                <code class="inline-code" id="color-value" data-testid="color-value">#2563eb</code>
+              </div>
+            </div>
+            <div class="field">
+              <label for="range-input">Range slider: <strong><span id="range-output" data-testid="range-output">50</span></strong></label>
+              <input type="range" id="range-input" name="rangeInput" min="0" max="100" value="50" step="5"
+                     data-output="range-output" data-testid="range-input" aria-label="Range slider">
+            </div>
+            <div class="field">
+              <label for="readonly-input">Read-only input</label>
+              <input type="text" id="readonly-input" name="readonlyInput" class="form-control"
+                     value="You cannot edit this value" readonly data-testid="readonly-input" aria-label="Read only input">
+            </div>
+            <div class="field">
+              <label for="disabled-input">Disabled input</label>
+              <input type="text" id="disabled-input" name="disabledInput" class="form-control"
+                     value="Disabled field" disabled data-testid="disabled-input" aria-label="Disabled input">
+            </div>
+            <div class="field">
+              <label for="default-value-input">Input with a default value</label>
+              <input type="text" id="default-value-input" name="defaultValueInput" class="form-control"
+                     value="Default practice value" data-testid="default-value-input" aria-label="Input with default value">
+            </div>
+            <div class="field">
+              <label for="maxlength-input">Max-length input (10 characters)</label>
+              <input type="text" id="maxlength-input" name="maxlengthInput" class="form-control" maxlength="10"
+                     placeholder="Only 10 characters" data-testid="maxlength-input" aria-label="Max length input">
+              <span class="hint" id="maxlength-count" data-testid="maxlength-count">0 / 10 characters used</span>
+            </div>
+            <div class="field">
+              <label for="delayed-input">Input enabled after 4 seconds</label>
+              <input type="text" id="delayed-input" name="delayedInput" class="form-control" disabled
+                     placeholder="Wait for me…" data-testid="delayed-input" aria-label="Input enabled after a delay">
+              <button class="btn btn-xs btn-secondary mt-1" type="button" id="restart-delayed-input"
+                      data-testid="restart-delayed-input" style="width:max-content">Restart 4s timer</button>
+            </div>
+            <div class="field">
+              <label for="textarea-input">Textarea</label>
+              <textarea id="textarea-input" name="textareaInput" class="form-control" rows="3" data-counter="120"
+                        placeholder="Multi-line input" data-testid="textarea-input" aria-label="Textarea"></textarea>
+            </div>
+            <!-- Hidden input: value must be read via attribute, not getText() -->
+            <input type="hidden" id="hidden-input" name="hiddenInput" value="hidden-practice-value-7788" data-testid="hidden-input">
+          </div>
+
+          <div class="btn-group mt-2">
+            <button class="btn btn-primary" type="button" id="read-input-values" data-testid="read-input-values">Read all input values</button>
+            <button class="btn btn-secondary" type="button" id="clear-input-values" data-testid="clear-input-values">Clear all inputs</button>
+          </div>
+        </form>
+        <div class="result-box mt-2" id="input-result" data-testid="input-result">No input values read yet.</div>
+      </section>
+
+      <!-- ==================================================================
+           5. SELECTION ELEMENTS
+           ================================================================== -->
+      <section class="section" id="selection-section" data-testid="selection-section">
+        <div class="section-head">
+          <div><h2>5 · Selection elements</h2>
+            <p>Radio buttons, checkboxes, a toggle switch and single / multi selects.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Radio buttons</h4>
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="sr-only">Preferred automation tool</legend>
+              <div id="radio-group" data-testid="radio-group">
+                <label class="check"><input type="radio" name="tool" value="Selenium" id="radio-selenium" data-testid="radio-selenium"> Selenium</label>
+                <label class="check"><input type="radio" name="tool" value="Playwright" id="radio-playwright" data-testid="radio-playwright"> Playwright</label>
+                <label class="check"><input type="radio" name="tool" value="Cypress" id="radio-cypress" data-testid="radio-cypress"> Cypress</label>
+                <label class="check"><input type="radio" name="tool" value="FireFlink" id="radio-fireflink" data-testid="radio-fireflink"> FireFlink</label>
+                <label class="check"><input type="radio" name="tool" value="Disabled" id="radio-disabled" disabled data-testid="radio-disabled"> Disabled option</label>
+              </div>
+            </fieldset>
+            <div class="result-box mt-2" id="radio-result" data-testid="radio-result">No radio button selected.</div>
+          </div>
+
+          <div class="subsection">
+            <h4>Checkboxes</h4>
+            <div id="checkbox-group" data-testid="checkbox-group">
+              <label class="check"><input type="checkbox" name="topics" value="XPath" id="checkbox-xpath" data-testid="checkbox-xpath"> XPath</label>
+              <label class="check"><input type="checkbox" name="topics" value="CSS" id="checkbox-css" data-testid="checkbox-css"> CSS selectors</label>
+              <label class="check"><input type="checkbox" name="topics" value="Waits" id="checkbox-waits" data-testid="checkbox-waits" checked> Waits (pre-checked)</label>
+              <label class="check"><input type="checkbox" name="topics" value="Frames" id="checkbox-frames" data-testid="checkbox-frames"> Frames</label>
+              <label class="check"><input type="checkbox" name="topics" value="Disabled" id="checkbox-disabled" disabled data-testid="checkbox-disabled"> Disabled checkbox</label>
+            </div>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-secondary" type="button" id="check-all" data-testid="check-all">Select all</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="uncheck-all" data-testid="uncheck-all">Clear all</button>
+            </div>
+            <div class="result-box mt-2" id="checkbox-result" data-testid="checkbox-result">No checkbox selected (except the pre-checked one).</div>
+          </div>
+
+          <div class="subsection">
+            <h4>Toggle switch</h4>
+            <label class="switch" for="toggle-switch">
+              <input type="checkbox" id="toggle-switch" name="notifications" data-testid="toggle-switch"
+                     role="switch" aria-checked="false" aria-label="Enable practice notifications">
+              <span class="track"></span> Enable practice notifications
+            </label>
+            <div class="result-box mt-2" id="toggle-result" data-testid="toggle-result">Toggle is OFF.</div>
+          </div>
+
+          <div class="subsection">
+            <h4>Single and multi select</h4>
+            <div class="field mb-2">
+              <label for="single-select">Single-select dropdown</label>
+              <select id="single-select" name="singleSelect" class="form-control" data-testid="single-select" aria-label="Single select">
+                <option value="">-- Choose a level --</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="multi-select">Multi-select dropdown <span class="hint">(Ctrl / Cmd + click)</span></label>
+              <select id="multi-select" name="multiSelect" class="form-control" multiple size="4"
+                      data-testid="multi-select" aria-label="Multi select">
+                <option value="chrome">Chrome</option>
+                <option value="edge">Edge</option>
+                <option value="firefox">Firefox</option>
+                <option value="safari">Safari</option>
+              </select>
+            </div>
+            <div class="result-box mt-2" id="select-result" data-testid="select-result">No selection made.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. ADVANCED / UNSTABLE LOCATOR PRACTICE
+           ================================================================== -->
+      <section class="section" id="unstable-section" data-testid="unstable-section">
+        <div class="section-head">
+          <div><h2>6 · Advanced practice — unstable locators</h2>
+            <p>Everything in this section is deliberately awkward. Do <strong>not</strong> copy these patterns into
+               production code — learn to work around them.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Dynamic IDs</h4>
+            <p class="text-small">The ID changes every time you press <em>Regenerate</em> (and on every page load).
+               Only the prefix <code class="inline-code">dynamic-btn-</code> is stable.</p>
+            <button class="btn btn-sm btn-primary" type="button" id="dynamic-btn-000000"
+                    data-testid="dynamic-id-button" aria-label="Button with a dynamic id">Button with dynamic ID</button>
+            <p class="text-small mt-1">Current ID: <code class="inline-code" id="dynamic-id-display" data-testid="dynamic-id-display">dynamic-btn-000000</code></p>
+            <button class="btn btn-xs btn-secondary" type="button" id="regenerate-id" data-testid="regenerate-id">Regenerate ID</button>
+          </div>
+
+          <div class="subsection">
+            <h4>Duplicate classes, no IDs</h4>
+            <p class="text-small">Five items share the class <code class="inline-code">list-item</code> and none of them
+               has an ID. Use <code class="inline-code">nth-of-type</code>, text or index.</p>
+            <div id="duplicate-class-wrap">
+              <div class="list-item">First practice item</div>
+              <div class="list-item">Second practice item</div>
+              <div class="list-item">Third practice item</div>
+              <div class="list-item">Fourth practice item</div>
+              <div class="list-item">Fifth practice item</div>
+            </div>
+          </div>
+
+          <div class="subsection" id="no-id-section" data-testid="no-id-section">
+            <h4>Element Without ID</h4>
+            <p>This paragraph has no id, no class and no data-testid. Locate it through its heading using
+               <code class="inline-code">following-sibling</code>.</p>
+            <button class="btn btn-sm btn-secondary">Button without an ID</button>
+          </div>
+
+          <div class="subsection">
+            <h4>Changing attributes</h4>
+            <p class="text-small">The button below rewrites its own <code class="inline-code">class</code>,
+               <code class="inline-code">data-state</code> and <code class="inline-code">title</code> on every click.</p>
+            <button class="btn btn-sm btn-primary" type="button" id="changing-attributes-button"
+                    data-state="idle" data-testid="changing-attributes-button" title="state: idle"
+                    aria-label="Button with changing attributes">State: idle</button>
+            <div class="result-box mt-2" id="attribute-result" data-testid="attribute-result">Attributes not changed yet.</div>
+          </div>
+
+          <div class="subsection span-2">
+            <h4>Table-like nested structure without IDs</h4>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:.75rem" data-testid="nested-structure">
+              <div><div><div><span>Level 4 text node</span>
+                <span class="target" data-testid="sibling-target">Target span</span>
+                <span class="sibling" data-testid="following-sibling">Following sibling span</span>
+              </div></div></div>
+            </div>
+            <p class="text-small text-muted mt-1">Practise
+              <code class="inline-code">//span[@class='target']/following-sibling::span</code> and
+              <code class="inline-code">//span[@class='sibling']/preceding-sibling::span</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/elements.js"></script>
+</body>
+</html>

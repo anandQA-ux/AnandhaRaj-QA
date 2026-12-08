@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Child Window One | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-testid="child-window-1-page">
+  <main class="container" style="max-width:720px;padding-block:2rem">
+    <div class="card">
+      <span class="badge badge-primary mb-1">Child window · 1 of 3</span>
+      <h1 id="child-one-heading" data-testid="child-one-heading">Child Window One</h1>
+      <p class="text-small text-muted">
+        Window title: <code class="inline-code">Child Window One | Practice Hub</code> ·
+        File: <code class="inline-code">pages/child-window-1.html</code>
+      </p>
+
+      <div class="alert alert-info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>Switch to this window handle, assert the title and the H1 text, send a message back to the parent,
+          then close this window and switch back.</div>
+      </div>
+
+      <div class="field mb-2">
+        <label for="child-message-input">Message to send to the parent window</label>
+        <input type="text" id="child-message-input" name="childMessage" class="form-control"
+               placeholder="e.g. Order ORD-7781 created" data-testid="child-message-input"
+               aria-label="Message to send to the parent window" value="Data from child window one">
+        <span class="error-msg" id="child-message-error" data-testid="child-message-error"></span>
+      </div>
+
+      <div class="field mb-2">
+        <label for="child-select">Record type</label>
+        <select id="child-select" class="form-control" data-testid="child-select" aria-label="Record type">
+          <option value="order">Order</option>
+          <option value="invoice">Invoice</option>
+          <option value="ticket">Support ticket</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" type="button" id="send-to-parent" data-testid="send-to-parent">Send to parent</button>
+        <button class="btn btn-secondary" type="button" id="child-alert" data-testid="child-alert">Alert in this window</button>
+        <button class="btn btn-danger" type="button" id="close-window" data-testid="close-window">Close this window</button>
+      </div>
+
+      <div class="result-box mt-2" id="child-result" data-testid="child-result" role="status" aria-live="polite">
+        Nothing sent yet.
+      </div>
+
+      <p class="text-small text-muted mt-2 mb-0">
+        Other child pages:
+        <a href="child-window-2.html" data-testid="goto-child-2">Child Window Two</a> ·
+        <a href="child-window-3.html" data-testid="goto-child-3">Child Window Three</a> ·
+        <a href="../windows.html" data-testid="back-to-parent-page">Back to the Windows module</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const result = document.getElementById('child-result');
+      const input = document.getElementById('child-message-input');
+
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+      }
+
+      document.getElementById('send-to-parent').addEventListener('click', function () {
+        const value = input.value.trim();
+        const holder = document.getElementById('child-message-error');
+        if (!value) {
+          input.classList.add('is-invalid');
+          holder.textContent = 'Enter a message before sending it to the parent window';
+          report('Nothing sent — the message field is empty.', 'error');
+          return;
+        }
+        input.classList.remove('is-invalid');
+        holder.textContent = '';
+
+        const payload = {
+          athChildMessage: true,
+          from: 'child-window-1',
+          message: value,
+          recordType: document.getElementById('child-select').value,
+          time: new Date().toISOString()
+        };
+
+        // 1) direct call (works when the browser treats both pages as same origin)
+        try {
+          if (window.opener && typeof window.opener.receiveChildMessage === 'function') {
+            window.opener.receiveChildMessage(payload);
+          }
+        } catch (e) { /* cross-origin — ignore */ }
+
+        // 2) postMessage (works for file:// and http:// alike)
+        try { if (window.opener) window.opener.postMessage(payload, '*'); } catch (e) { /* ignore */ }
+
+        // 3) localStorage fallback so the parent can poll for the value
+        try { localStorage.setItem('ath_child_message', JSON.stringify(payload)); } catch (e) { /* ignore */ }
+
+        report('Sent to the parent window: "' + value + '" (type: ' + payload.recordType + ').', 'success');
+      });
+
+      document.getElementById('child-alert').addEventListener('click', function () {
+        window.alert('Alert raised inside Child Window One.');
+        report('Native alert inside this child window was accepted.', 'success');
+      });
+
+      document.getElementById('close-window').addEventListener('click', function () {
+        report('Closing this window…', 'info');
+        window.close();
+        // If the browser refuses to close a window it did not open:
+        setTimeout(function () {
+          report('The browser did not allow window.close() — close the tab manually.', 'warning');
+        }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

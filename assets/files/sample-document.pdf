@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1151 >>
+stream
+BT /F1 11 Tf 56 780 Td 15 TL
+(Automation Testing Practice Hub) Tj
+T* (Sample PDF document) Tj
+T* () Tj
+T* (This PDF ships with the practice project so that you always have a) Tj
+T* (small, safe PDF available for upload and download exercises.) Tj
+T* () Tj
+T* (Demo credentials) Tj
+T* (   Username: testuser) Tj
+T* (   Email:    test@example.com) Tj
+T* (   Password: Test@123) Tj
+T* (   Coupon:   AUTOMATION10 - 10 percent discount) Tj
+T* () Tj
+T* (Suggested exercises) Tj
+T* (   1. Upload this file on upload-download.html section 1.) Tj
+T* (   2. Download it with the static anchor link and verify that the file) Tj
+T* (      appears in your browser download directory.) Tj
+T* (   3. Compare the file size before and after the download.) Tj
+T* () Tj
+T* (Fictional employee data) Tj
+T* (   EMP1001   Priya Sharma   QA            Chennai     Active) Tj
+T* (   EMP1002   Rahul Verma    QA            Bengaluru   Active) Tj
+T* (   EMP1003   Sara Ali       Engineering   Hyderabad   Active) Tj
+T* (   EMP1005   Neha Gupta     Product       Pune        On Leave) Tj
+T* () Tj
+T* (All data in this document is fictional and intended for training only.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001444 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1541
+%%EOF

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-page="date-time" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Date and time practice page with native inputs, a fully custom calendar, range picker, time slots and an appointment booking flow.">
+  <title>Date &amp; Time Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="date-time-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Native date/time inputs plus a hand-built calendar with month navigation, disabled dates, weekend highlighting, ranges, time slots and a complete appointment booking flow."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>Two very different automation problems</h4>
+          <ul>
+            <li><strong>Native inputs</strong> (section 1) accept a value directly:
+                <code class="inline-code">sendKeys("2026-03-15")</code> or
+                <code class="inline-code">fill('2026-03-15')</code>.</li>
+            <li><strong>The custom calendar</strong> (section 2) must be automated click-by-click: open it, navigate
+                months with ‹ and ›, then click the day cell. Every day is a
+                <code class="inline-code">&lt;button class="cal-day" data-date="YYYY-MM-DD"&gt;</code>.</li>
+            <li>Weekends are red, disabled dates are struck through, and the 10th/20th of every month are blocked
+                to practise “skip unavailable date” logic.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> each picker writes the chosen value into its result
+            box in both ISO (<code class="inline-code">2026-03-15</code>) and display
+            (<code class="inline-code">15 Mar 2026</code>) format.</span>
+        </div>
+      </div>
+
+      <!-- 1 · NATIVE INPUTS -->
+      <section class="section" data-testid="native-inputs-section">
+        <div class="section-head">
+          <div><h2>1 · Native HTML date &amp; time inputs</h2>
+            <p>Date, time, datetime-local, month, week and min/max limited inputs.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="native-date">Date input</label>
+            <input type="date" id="native-date" name="nativeDate" class="form-control"
+                   data-testid="native-date" aria-label="Native date input">
+          </div>
+          <div class="field">
+            <label for="native-time">Time picker</label>
+            <input type="time" id="native-time" name="nativeTime" class="form-control"
+                   data-testid="native-time" aria-label="Native time input">
+          </div>
+          <div class="field">
+            <label for="native-datetime">Date and time picker</label>
+            <input type="datetime-local" id="native-datetime" name="nativeDateTime" class="form-control"
+                   data-testid="native-datetime" aria-label="Native date and time input">
+          </div>
+          <div class="field">
+            <label for="native-month">Month picker</label>
+            <input type="month" id="native-month" name="nativeMonth" class="form-control"
+                   data-testid="native-month" aria-label="Native month input">
+          </div>
+          <div class="field">
+            <label for="native-week">Week picker</label>
+            <input type="week" id="native-week" name="nativeWeek" class="form-control"
+                   data-testid="native-week" aria-label="Native week input">
+          </div>
+          <div class="field">
+            <label for="limited-date">Date with min &amp; max limits</label>
+            <input type="date" id="limited-date" name="limitedDate" class="form-control"
+                   data-testid="limited-date" aria-label="Date input with minimum and maximum limits">
+            <span class="hint" id="limited-hint" data-testid="limited-hint"></span>
+          </div>
+          <div class="field">
+            <label for="past-date">Past date only <span class="hint">(max = today)</span></label>
+            <input type="date" id="past-date" name="pastDate" class="form-control"
+                   data-testid="past-date" aria-label="Past date only">
+            <span class="error-msg" id="past-date-error" data-testid="past-date-error"></span>
+          </div>
+          <div class="field">
+            <label for="future-date">Future date only <span class="hint">(min = tomorrow)</span></label>
+            <input type="date" id="future-date" name="futureDate" class="form-control"
+                   data-testid="future-date" aria-label="Future date only">
+            <span class="error-msg" id="future-date-error" data-testid="future-date-error"></span>
+          </div>
+          <div class="field">
+            <label for="year-picker">Year picker <span class="hint">(select element)</span></label>
+            <select id="year-picker" name="yearPicker" class="form-control" data-testid="year-picker" aria-label="Year picker"></select>
+          </div>
+          <div class="field">
+            <label for="month-name-picker">Month picker <span class="hint">(select element)</span></label>
+            <select id="month-name-picker" name="monthPicker" class="form-control" data-testid="month-name-picker" aria-label="Month picker">
+              <option value="">-- Select month --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timezone-select">Time-zone selection</label>
+            <select id="timezone-select" name="timezone" class="form-control" data-testid="timezone-select" aria-label="Time zone">
+              <option value="Asia/Kolkata" selected>Asia/Kolkata (IST, UTC+05:30)</option>
+              <option value="UTC">UTC (UTC+00:00)</option>
+              <option value="America/New_York">America/New_York (EST/EDT)</option>
+              <option value="Europe/London">Europe/London (GMT/BST)</option>
+              <option value="Australia/Sydney">Australia/Sydney (AEST/AEDT)</option>
+            </select>
+            <span class="hint">Selected zone clock: <strong id="tz-clock" data-testid="tz-clock">--:--:--</strong></span>
+          </div>
+        </div>
+
+        <div class="btn-group mt-2">
+          <button class="btn btn-sm btn-primary" type="button" id="read-native-dates" data-testid="read-native-dates">Read all values</button>
+          <button class="btn btn-sm btn-secondary" type="button" id="set-today-native" data-testid="set-today-native">Set everything to today</button>
+          <button class="btn btn-sm btn-secondary" type="button" id="clear-native-dates" data-testid="clear-native-dates">Clear all</button>
+        </div>
+        <div class="result-box mt-2" id="native-result" data-testid="native-result">No native date values read yet.</div>
+      </section>
+
+      <!-- 2 · CUSTOM CALENDAR -->
+      <section class="section" data-testid="custom-calendar-section">
+        <div class="section-head">
+          <div><h2>2 · Custom date picker (fully functional calendar)</h2>
+            <p>Click the field to open the calendar, navigate with ‹ ›, then click a day. Includes Today and Clear buttons.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <div class="field" style="max-width:330px">
+              <label for="custom-date-input">Appointment date</label>
+              <input type="text" id="custom-date-input" name="customDate" class="form-control" readonly
+                     placeholder="Click to open the calendar" data-testid="date-picker"
+                     aria-label="Custom date picker" aria-haspopup="dialog" aria-expanded="false">
+            </div>
+            <div id="custom-calendar" class="calendar hidden mt-1" data-testid="custom-calendar"
+                 role="dialog" aria-modal="false" aria-label="Choose a date">
+              <div class="calendar-head">
+                <button type="button" data-role="prev-year" data-testid="calendar-prev-year" aria-label="Previous year" title="Previous year">«</button>
+                <button type="button" data-role="prev-month" data-testid="calendar-prev-month" aria-label="Previous month" title="Previous month">‹</button>
+                <span class="cal-title" id="calendar-title" data-testid="calendar-title" aria-live="polite"></span>
+                <button type="button" data-role="next-month" data-testid="calendar-next-month" aria-label="Next month" title="Next month">›</button>
+                <button type="button" data-role="next-year" data-testid="calendar-next-year" aria-label="Next year" title="Next year">»</button>
+              </div>
+              <div class="calendar-grid" id="calendar-grid" role="grid" aria-labelledby="calendar-title"></div>
+              <div class="calendar-foot">
+                <button class="btn btn-xs btn-primary" type="button" data-role="today" data-testid="calendar-today">Today</button>
+                <button class="btn btn-xs btn-secondary" type="button" data-role="clear" data-testid="calendar-clear">Clear</button>
+                <button class="btn btn-xs btn-ghost ml-auto" type="button" data-role="close" data-testid="calendar-close">Close</button>
+              </div>
+            </div>
+            <div class="result-box mt-2" id="custom-date-result" data-testid="custom-date-result">No date selected.</div>
+          </div>
+
+          <div class="subsection">
+            <h4>Calendar rules on this page</h4>
+            <ul class="text-small" style="padding-left:1.1rem;line-height:1.9">
+              <li>Selectable range: <strong id="calendar-range-text" data-testid="calendar-range-text"></strong></li>
+              <li><span class="badge badge-danger">Disabled</span> the 10th and 20th of every month</li>
+              <li><span class="badge badge-warning">Weekend</span> Saturdays and Sundays are shown in red but remain selectable</li>
+              <li><span class="badge badge-primary">Today</span> is outlined in blue</li>
+              <li>Each day button exposes <code class="inline-code">data-date</code>,
+                  <code class="inline-code">data-day</code> and <code class="inline-code">aria-label</code></li>
+            </ul>
+            <div class="btn-group mt-1">
+              <button class="btn btn-xs btn-secondary" type="button" id="toggle-weekend-block" data-testid="toggle-weekend-block">Toggle “weekends disabled”</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="reset-calendar" data-testid="reset-calendar">Reset calendar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · DATE RANGE -->
+      <section class="section" data-testid="date-range-section">
+        <div class="section-head">
+          <div><h2>3 · Date-range picker</h2>
+            <p>Pick a start date, then an end date — the days in between are highlighted.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <div class="flex flex-wrap mb-2">
+              <div class="field" style="min-width:150px">
+                <label for="range-start">Start date</label>
+                <input type="text" id="range-start" class="form-control" readonly placeholder="Select start"
+                       data-testid="range-start" aria-label="Range start date">
+              </div>
+              <div class="field" style="min-width:150px">
+                <label for="range-end">End date</label>
+                <input type="text" id="range-end" class="form-control" readonly placeholder="Select end"
+                       data-testid="range-end" aria-label="Range end date">
+              </div>
+            </div>
+            <div id="range-calendar" class="calendar" data-testid="range-calendar" aria-label="Choose a date range">
+              <div class="calendar-head">
+                <button type="button" data-role="prev-month" data-testid="range-prev-month" aria-label="Previous month">‹</button>
+                <span class="cal-title" id="range-calendar-title" data-testid="range-calendar-title" aria-live="polite"></span>
+                <button type="button" data-role="next-month" data-testid="range-next-month" aria-label="Next month">›</button>
+              </div>
+              <div class="calendar-grid" id="range-calendar-grid" role="grid"></div>
+              <div class="calendar-foot">
+                <button class="btn btn-xs btn-secondary" type="button" id="clear-range" data-testid="clear-range">Clear range</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="result-box" id="range-result" data-testid="range-result">No range selected.</div>
+            <div class="alert alert-info mt-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+              <div>Selecting an end date earlier than the start date restarts the range from that day — a good
+                negative case to automate.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · APPOINTMENT BOOKING FLOW -->
+      <section class="section" data-testid="appointment-section">
+        <div class="section-head">
+          <div><h2>4 · Appointment booking flow</h2>
+            <p>Date → time slot → details → confirm. A complete multi-step flow with validation.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <form id="appointment-form" novalidate data-testid="appointment-form">
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="appointment-date">Step 1 · Appointment date <span class="req">*</span></label>
+              <input type="date" id="appointment-date" name="appointmentDate" class="form-control"
+                     data-testid="appointment-date" aria-label="Appointment date">
+              <span class="hint">Weekends are rejected by the validation rules below</span>
+              <span class="error-msg" id="appointment-date-error" data-testid="appointment-date-error"></span>
+            </div>
+            <div class="field">
+              <label for="appointment-duration">Session duration</label>
+              <select id="appointment-duration" name="duration" class="form-control"
+                      data-testid="appointment-duration" aria-label="Session duration">
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60" selected>60 minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <h4 class="mt-2">Step 2 · Choose a time slot <span class="req">*</span></h4>
+          <p class="text-small text-muted">Slots 13:00 and 13:30 are always unavailable (lunch break) — practise
+             asserting on disabled buttons.</p>
+          <div class="slot-grid" id="time-slots" data-testid="time-slots" role="group" aria-label="Available time slots"></div>
+          <span class="error-msg" id="appointment-slot-error" data-testid="appointment-slot-error"></span>
+
+          <div class="grid grid-2 mt-2">
+            <div class="field">
+              <label for="appointment-name">Step 3 · Your name <span class="req">*</span></label>
+              <input type="text" id="appointment-name" name="name" class="form-control" placeholder="Full name"
+                     data-testid="appointment-name" aria-label="Your name">
+              <span class="error-msg" id="appointment-name-error" data-testid="appointment-name-error"></span>
+            </div>
+            <div class="field">
+              <label for="appointment-email">Email <span class="req">*</span></label>
+              <input type="email" id="appointment-email" name="email" class="form-control" placeholder="name@example.com"
+                     data-testid="appointment-email" aria-label="Email">
+              <span class="error-msg" id="appointment-email-error" data-testid="appointment-email-error"></span>
+            </div>
+          </div>
+
+          <div class="btn-group mt-2">
+            <button class="btn btn-primary" type="submit" id="book-appointment" data-testid="book-appointment">Book appointment</button>
+            <button class="btn btn-secondary" type="reset" id="reset-appointment" data-testid="reset-appointment">Reset booking</button>
+          </div>
+        </form>
+        <div class="result-box mt-2" id="appointment-result" data-testid="appointment-result" role="status" aria-live="polite">
+          No appointment booked yet.
+        </div>
+        <div id="appointment-summary" class="mt-2"></div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/date-time.js"></script>
+</body>
+</html>

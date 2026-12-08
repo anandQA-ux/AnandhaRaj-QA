@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-page="register" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Registration form practice page with 18 fields and every common client-side validation rule.">
+  <title>Registration Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="register-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button"
+              data-testid="sidebar-mobile-button">Show module list</button>
+      <header id="app-page-header" data-subtitle="An 18-field registration form covering required fields, formats, limits, password rules, file validation and a confirmation flow."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>How to practise this form</h4>
+          <ul>
+            <li>Submit the empty form first — 10 inline messages plus a summary block appear at the top.</li>
+            <li>Try invalid values: <code class="inline-code">abc</code> email, a 5-digit phone, the password
+                <code class="inline-code">12345</code>, mismatching confirm password, a date of birth under 18.</li>
+            <li>Upload a <code class="inline-code">.txt</code> file to trigger the file-type error, then a file larger
+                than 1&nbsp;MB for the size error.</li>
+            <li>Leave the Terms checkbox unticked to see the “terms not accepted” error.</li>
+            <li>Press Reset to see the reset confirmation modal — cancelling keeps your data.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> a valid submission shows a success modal with the
+            generated user ID and stores the record in <code class="inline-code">localStorage → ath_registered_users</code>.</span>
+        </div>
+      </div>
+
+      <section class="section" data-testid="register-section">
+        <div class="section-head">
+          <div>
+            <h2>Create your practice account</h2>
+            <p>All fields marked <span class="req">*</span> are mandatory. Validation runs on blur and on submit.</p>
+          </div>
+          <span class="badge badge-primary" id="form-completion-badge" data-testid="form-completion-badge">0% complete</span>
+        </div>
+
+        <div class="error-summary hidden" id="register-error-summary" data-testid="register-error-summary"></div>
+
+        <form id="registration-form" name="registrationForm" novalidate data-testid="registration-form" autocomplete="off">
+          <div class="form-grid">
+            <!-- Names -->
+            <div class="field">
+              <label for="reg-first-name">First name <span class="req">*</span></label>
+              <input type="text" id="reg-first-name" name="firstName" class="form-control" placeholder="Anand"
+                     data-testid="register-first-name" aria-label="First name" title="Letters only, 2-20 characters"
+                     minlength="2" maxlength="20" required aria-describedby="reg-first-name-error">
+              <span class="hint">2–20 letters, no digits</span>
+              <span class="error-msg" id="reg-first-name-error" data-testid="register-first-name-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-middle-name">Middle name</label>
+              <input type="text" id="reg-middle-name" name="middleName" class="form-control" placeholder="Optional"
+                     data-testid="register-middle-name" aria-label="Middle name (optional)" maxlength="20">
+              <span class="hint">Optional field — good for “not required” assertions</span>
+              <span class="error-msg" id="reg-middle-name-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-last-name">Last name <span class="req">*</span></label>
+              <input type="text" id="reg-last-name" name="lastName" class="form-control" placeholder="Marimuthu"
+                     data-testid="register-last-name" aria-label="Last name" minlength="1" maxlength="20" required
+                     aria-describedby="reg-last-name-error">
+              <span class="error-msg" id="reg-last-name-error" data-testid="register-last-name-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-username">Username <span class="req">*</span></label>
+              <input type="text" id="reg-username" name="username" class="form-control" placeholder="qa_learner_01"
+                     data-testid="register-username" aria-label="Username" minlength="4" maxlength="20" required
+                     aria-describedby="reg-username-error" title="4-20 characters: letters, numbers and underscore">
+              <span class="hint">4–20 characters: a–z, 0–9 and underscore</span>
+              <span class="error-msg" id="reg-username-error" data-testid="register-username-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-email">Email <span class="req">*</span></label>
+              <input type="email" id="reg-email" name="email" class="form-control" placeholder="name@example.com"
+                     data-testid="register-email" aria-label="Email address" required aria-describedby="reg-email-error">
+              <span class="error-msg" id="reg-email-error" data-testid="register-email-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-phone">Phone number <span class="req">*</span></label>
+              <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="9876543210"
+                     data-testid="register-phone" aria-label="Ten digit mobile number" maxlength="10" required
+                     aria-describedby="reg-phone-error" title="10 digits starting with 6-9">
+              <span class="hint">Exactly 10 digits, starting with 6–9</span>
+              <span class="error-msg" id="reg-phone-error" data-testid="register-phone-error"></span>
+            </div>
+
+            <!-- Passwords -->
+            <div class="field">
+              <label for="reg-password">Password <span class="req">*</span></label>
+              <div class="input-group">
+                <input type="password" id="reg-password" name="password" class="form-control" placeholder="Min 8 characters"
+                       data-testid="register-password" aria-label="Password" required aria-describedby="reg-password-error password-rules">
+                <button class="input-btn" type="button" data-toggle-password="reg-password"
+                        data-testid="register-toggle-password" aria-label="Show password"></button>
+              </div>
+              <div class="strength" id="password-strength" data-testid="password-strength"><span></span></div>
+              <span class="hint" id="password-rules">8+ characters with upper case, lower case, a number and a symbol</span>
+              <span class="error-msg" id="reg-password-error" data-testid="register-password-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-confirm-password">Confirm password <span class="req">*</span></label>
+              <div class="input-group">
+                <input type="password" id="reg-confirm-password" name="confirmPassword" class="form-control"
+                       placeholder="Re-enter the password" data-testid="register-confirm-password"
+                       aria-label="Confirm password" required aria-describedby="reg-confirm-password-error">
+                <button class="input-btn" type="button" data-toggle-password="reg-confirm-password"
+                        data-testid="register-toggle-confirm" aria-label="Show confirm password"></button>
+              </div>
+              <span class="error-msg" id="reg-confirm-password-error" data-testid="register-confirm-password-error"></span>
+            </div>
+
+            <!-- DOB + gender -->
+            <div class="field">
+              <label for="reg-dob">Date of birth <span class="req">*</span></label>
+              <input type="date" id="reg-dob" name="dateOfBirth" class="form-control" data-testid="register-dob"
+                     aria-label="Date of birth" required aria-describedby="reg-dob-error">
+              <span class="hint">You must be at least 18 years old</span>
+              <span class="error-msg" id="reg-dob-error" data-testid="register-dob-error"></span>
+            </div>
+
+            <div class="field">
+              <fieldset style="border:0;padding:0;margin:0">
+                <legend class="form-label">Gender <span class="req">*</span></legend>
+                <div class="check-inline-group" id="gender-group" data-testid="gender-group">
+                  <label class="check" for="gender-male">
+                    <input type="radio" id="gender-male" name="gender" value="male" data-testid="gender-male"> Male
+                  </label>
+                  <label class="check" for="gender-female">
+                    <input type="radio" id="gender-female" name="gender" value="female" data-testid="gender-female"> Female
+                  </label>
+                  <label class="check" for="gender-other">
+                    <input type="radio" id="gender-other" name="gender" value="other" data-testid="gender-other"> Other
+                  </label>
+                  <label class="check" for="gender-na">
+                    <input type="radio" id="gender-na" name="gender" value="prefer-not" data-testid="gender-na"> Prefer not to say
+                  </label>
+                </div>
+                <span class="error-msg" id="reg-gender-error" data-testid="register-gender-error"></span>
+              </fieldset>
+            </div>
+
+            <!-- Skills -->
+            <div class="field span-2">
+              <fieldset style="border:0;padding:0;margin:0">
+                <legend class="form-label">Automation skills <span class="req">*</span> <span class="hint">(select at least one)</span></legend>
+                <div class="check-inline-group" id="skills-group" data-testid="skills-group">
+                  <label class="check" for="skill-selenium"><input type="checkbox" id="skill-selenium" name="skills" value="Selenium" data-testid="skill-selenium"> Selenium</label>
+                  <label class="check" for="skill-playwright"><input type="checkbox" id="skill-playwright" name="skills" value="Playwright" data-testid="skill-playwright"> Playwright</label>
+                  <label class="check" for="skill-cypress"><input type="checkbox" id="skill-cypress" name="skills" value="Cypress" data-testid="skill-cypress"> Cypress</label>
+                  <label class="check" for="skill-fireflink"><input type="checkbox" id="skill-fireflink" name="skills" value="FireFlink" data-testid="skill-fireflink"> FireFlink</label>
+                  <label class="check" for="skill-api"><input type="checkbox" id="skill-api" name="skills" value="API Testing" data-testid="skill-api"> API Testing</label>
+                  <label class="check" for="skill-manual"><input type="checkbox" id="skill-manual" name="skills" value="Manual Testing" data-testid="skill-manual"> Manual Testing</label>
+                </div>
+                <span class="error-msg" id="reg-skills-error" data-testid="register-skills-error"></span>
+              </fieldset>
+            </div>
+
+            <!-- Cascading location -->
+            <div class="field">
+              <label for="reg-country">Country <span class="req">*</span></label>
+              <select id="reg-country" name="country" class="form-control" data-testid="country-dropdown"
+                      aria-label="Country" required aria-describedby="reg-country-error">
+                <option value="">-- Select country --</option>
+                <option value="India">India</option>
+                <option value="United States">United States</option>
+                <option value="Australia">Australia</option>
+              </select>
+              <span class="error-msg" id="reg-country-error" data-testid="register-country-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-state">State <span class="req">*</span></label>
+              <select id="reg-state" name="state" class="form-control" data-testid="state-dropdown"
+                      aria-label="State" required disabled aria-describedby="reg-state-error">
+                <option value="">-- Select country first --</option>
+              </select>
+              <span class="error-msg" id="reg-state-error" data-testid="register-state-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-city">City <span class="req">*</span></label>
+              <select id="reg-city" name="city" class="form-control" data-testid="city-dropdown"
+                      aria-label="City" required disabled aria-describedby="reg-city-error">
+                <option value="">-- Select state first --</option>
+              </select>
+              <span class="error-msg" id="reg-city-error" data-testid="register-city-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-pincode">Postal code</label>
+              <input type="text" id="reg-pincode" name="pincode" class="form-control" placeholder="600001"
+                     data-testid="register-pincode" aria-label="Postal code" maxlength="6" inputmode="numeric">
+              <span class="error-msg" id="reg-pincode-error"></span>
+            </div>
+
+            <div class="field span-2">
+              <label for="reg-address">Address <span class="req">*</span></label>
+              <textarea id="reg-address" name="address" class="form-control" rows="3"
+                        placeholder="Flat / street / area" data-testid="register-address" aria-label="Address"
+                        required minlength="10" maxlength="200" data-counter="200"
+                        aria-describedby="reg-address-error"></textarea>
+              <span class="error-msg" id="reg-address-error" data-testid="register-address-error"></span>
+            </div>
+
+            <!-- Profile picture -->
+            <div class="field span-2">
+              <label for="reg-profile-picture">Profile picture <span class="hint">(JPG / JPEG / PNG only, max 1 MB)</span></label>
+              <input type="file" id="reg-profile-picture" name="profilePicture" class="form-control"
+                     accept=".jpg,.jpeg,.png,image/png,image/jpeg" data-testid="register-profile-picture"
+                     aria-label="Profile picture upload" aria-describedby="reg-profile-picture-error">
+              <span class="error-msg" id="reg-profile-picture-error" data-testid="register-profile-picture-error"></span>
+              <ul class="file-list" id="profile-picture-preview" data-testid="profile-picture-preview"></ul>
+            </div>
+
+            <!-- Terms -->
+            <div class="field span-2">
+              <label class="check" for="reg-terms">
+                <input type="checkbox" id="reg-terms" name="terms" value="accepted" data-testid="register-terms"
+                       aria-describedby="reg-terms-error">
+                I accept the Terms and Conditions and the fictional practice privacy policy <span class="req">*</span>
+              </label>
+              <span class="error-msg" id="reg-terms-error" data-testid="register-terms-error"></span>
+            </div>
+
+            <div class="field span-2">
+              <label class="check" for="reg-newsletter">
+                <input type="checkbox" id="reg-newsletter" name="newsletter" value="yes" data-testid="register-newsletter">
+                Send me practice tips (optional, no email is ever sent)
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-group mt-3">
+            <button class="btn btn-primary" type="submit" id="registration-submit" name="submitForm"
+                    data-testid="registration-submit" aria-label="Submit the registration form">Submit registration</button>
+            <button class="btn btn-secondary" type="button" id="registration-reset" name="resetForm"
+                    data-testid="registration-reset" aria-label="Reset the registration form">Reset</button>
+            <button class="btn btn-ghost" type="button" id="registration-fill" data-testid="registration-fill"
+                    aria-label="Fill the form with valid demo data">Auto-fill valid data</button>
+          </div>
+        </form>
+
+        <div class="result-box mt-2" id="registration-result" data-testid="registration-result" role="status" aria-live="polite">
+          Form not submitted yet.
+        </div>
+      </section>
+
+      <!-- Registered users table (localStorage) -->
+      <section class="section" data-testid="registered-users-section">
+        <div class="section-head">
+          <div>
+            <h3>Registered practice users</h3>
+            <p>Read from <code class="inline-code">localStorage → ath_registered_users</code>. These accounts can also
+               be used on the login page.</p>
+          </div>
+          <button class="btn btn-sm btn-danger" type="button" id="clear-users" data-testid="clear-users-button">Clear all users</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table striped" id="registered-users-table" data-testid="registered-users-table">
+            <thead><tr><th>User ID</th><th>Name</th><th>Username</th><th>Email</th><th>City</th><th>Registered at</th></tr></thead>
+            <tbody id="registered-users-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <!-- ======================= SUCCESS MODAL ======================= -->
+  <div class="modal-backdrop" id="registration-success-modal" aria-hidden="true" data-testid="registration-success-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reg-success-title">
+      <div class="modal-header">
+        <span class="m-ico success">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg>
+        </span>
+        <h4 id="reg-success-title">Registration successful</h4>
+        <button class="modal-close" type="button" data-close-modal="registration-success-modal"
+                aria-label="Close success dialog" data-testid="registration-success-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Your practice account has been created. No data leaves your browser.</p>
+        <div class="table-wrap">
+          <table class="data-table compact" id="registration-summary-table" data-testid="registration-summary-table">
+            <tbody id="registration-summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="registration-success-modal"
+                data-testid="registration-stay">Stay on this page</button>
+        <a class="btn btn-primary" href="login.html" data-testid="registration-goto-login">Go to login</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inner Frame | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>body { background: transparent; padding: .9rem; }</style>
+</head>
+<body data-testid="frame-nested-inner-body">
+  <h4 id="inner-frame-heading" data-testid="inner-frame-heading">Inner frame — level 2</h4>
+  <p class="text-small text-muted">
+    Two switches were needed to reach me: <code class="inline-code">nested-outer-frame</code> →
+    <code class="inline-code">inner-frame</code>.
+  </p>
+
+  <div class="flex flex-wrap" style="align-items:flex-end;gap:.5rem">
+    <div class="field" style="min-width:180px">
+      <label for="inner-frame-input">Inner frame input</label>
+      <input type="text" id="inner-frame-input" class="form-control" placeholder="Deepest input"
+             data-testid="inner-frame-input" aria-label="Inner frame input">
+    </div>
+    <button class="btn btn-sm btn-primary" type="button" id="inner-frame-button" data-testid="inner-frame-button">
+      Inner frame button
+    </button>
+  </div>
+
+  <div class="result-box mt-2" id="inner-frame-result" data-testid="inner-frame-result">No inner-frame action yet.</div>
+
+  <script>
+    (function () {
+      'use strict';
+      const result = document.getElementById('inner-frame-result');
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+        try {
+          window.parent.postMessage({ athFrameMessage: true, frame: 'inner-frame', text: text }, '*');
+        } catch (e) { /* ignore */ }
+      }
+      document.getElementById('inner-frame-button').addEventListener('click', function () {
+        report('Inner frame button clicked — you are two frame levels deep.', 'success');
+      });
+      document.getElementById('inner-frame-input').addEventListener('change', function (ev) {
+        report('Inner frame input value: "' + ev.target.value + '"', 'info');
+      });
+    })();
+  </script>
+</body>
+</html>

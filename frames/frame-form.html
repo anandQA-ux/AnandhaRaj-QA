@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Form | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Frame documents use a compact, borderless layout */
+    body { background: transparent; padding: 1rem; }
+  </style>
+</head>
+<body data-testid="frame-form-body">
+  <h3 id="frame-form-heading" data-testid="frame-form-heading">Frame 1 — Login form inside an iFrame</h3>
+  <p class="text-small text-muted">
+    You must switch into <code class="inline-code">#form-frame</code> / <code class="inline-code">name="formFrame"</code>
+    before these fields can be located.
+  </p>
+
+  <div class="error-summary hidden" id="frame-form-summary" data-testid="frame-form-summary"></div>
+
+  <form id="frame-login-form" novalidate data-testid="frame-login-form">
+    <div class="field mb-2">
+      <label for="frame-username">Username <span class="req">*</span></label>
+      <input type="text" id="frame-username" name="frameUsername" class="form-control"
+             placeholder="testuser" data-testid="frame-username" aria-label="Username inside the frame">
+      <span class="error-msg" id="frame-username-error" data-testid="frame-username-error"></span>
+    </div>
+    <div class="field mb-2">
+      <label for="frame-password">Password <span class="req">*</span></label>
+      <input type="password" id="frame-password" name="framePassword" class="form-control"
+             placeholder="Test@123" data-testid="frame-password" aria-label="Password inside the frame">
+      <span class="error-msg" id="frame-password-error" data-testid="frame-password-error"></span>
+    </div>
+    <div class="field mb-2">
+      <label for="frame-role">Role</label>
+      <select id="frame-role" name="frameRole" class="form-control" data-testid="frame-role" aria-label="Role inside the frame">
+        <option value="qa">QA Engineer</option>
+        <option value="sdet">SDET</option>
+        <option value="lead">QA Lead</option>
+      </select>
+    </div>
+    <label class="check mb-2" for="frame-remember">
+      <input type="checkbox" id="frame-remember" data-testid="frame-remember"> Remember me inside this frame
+    </label>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary" type="submit" id="frame-submit" data-testid="frame-submit">Submit inside frame</button>
+      <button class="btn btn-sm btn-secondary" type="reset" id="frame-reset" data-testid="frame-reset">Reset</button>
+    </div>
+  </form>
+
+  <div class="result-box mt-2" id="frame-form-result" data-testid="frame-form-result" role="status" aria-live="polite">
+    Nothing submitted inside this frame yet.
+  </div>
+
+  <script>
+    /* Small standalone script — frame documents do not load main.js so that
+       they stay lightweight and behave like real third-party frames.        */
+    (function () {
+      'use strict';
+      const form = document.getElementById('frame-login-form');
+      const result = document.getElementById('frame-form-result');
+      const summary = document.getElementById('frame-form-summary');
+
+      function setError(input, message) {
+        const holder = document.getElementById(input.id + '-error');
+        input.classList.toggle('is-invalid', !!message);
+        if (holder) holder.textContent = message;
+      }
+
+      /** Tell the parent page what happened inside this frame. */
+      function notifyParent(text, value) {
+        try {
+          window.parent.postMessage({ athFrameMessage: true, frame: 'form-frame', text, value }, '*');
+        } catch (e) { /* ignore */ }
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const user = document.getElementById('frame-username');
+        const pass = document.getElementById('frame-password');
+        const errors = [];
+
+        if (!user.value.trim()) { setError(user, 'Username is required inside the frame'); errors.push('Username is required'); }
+        else { setError(user, ''); }
+        if (!pass.value) { setError(pass, 'Password is required inside the frame'); errors.push('Password is required'); }
+        else { setError(pass, ''); }
+
+        if (errors.length) {
+          summary.classList.remove('hidden');
+          summary.innerHTML = '<h4>Frame form validation failed (' + errors.length + ')</h4><ul>'
+            + errors.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>';
+          result.className = 'result-box error';
+          result.textContent = 'Frame form not submitted — ' + errors.length + ' validation error(s).';
+          notifyParent('Form validation failed with ' + errors.length + ' error(s)', '');
+          return;
+        }
+
+        summary.classList.add('hidden');
+        summary.innerHTML = '';
+        const role = document.getElementById('frame-role');
+        result.className = 'result-box success';
+        result.textContent = 'Submitted inside the frame: username="' + user.value.trim()
+          + '", role="' + role.options[role.selectedIndex].text
+          + '", remember=' + document.getElementById('frame-remember').checked
+          + '. (Password is never displayed.)';
+        notifyParent('Form submitted with username "' + user.value.trim() + '"', user.value.trim());
+      });
+
+      form.addEventListener('reset', function () {
+        setTimeout(function () {
+          setError(document.getElementById('frame-username'), '');
+          setError(document.getElementById('frame-password'), '');
+          summary.classList.add('hidden');
+          result.className = 'result-box';
+          result.textContent = 'Frame form reset.';
+          notifyParent('Form reset inside the frame', '');
+        }, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

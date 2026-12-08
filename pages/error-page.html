@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page Not Found | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-testid="error-page">
+  <main class="container" style="max-width:680px;padding-block:3rem">
+    <div class="card text-center">
+      <p class="text-mono text-bold" style="font-size:3.4rem;margin:0;color:var(--danger)"
+         data-testid="error-code">404</p>
+      <h1 id="error-heading" data-testid="error-heading">404 — Practice Page Not Found</h1>
+      <p>
+        This is a <strong>controlled error page</strong> inside the practice project — no external website is involved.
+        It is here so you can automate “broken link” scenarios safely: click the link, assert the title contains
+        <code class="inline-code">404</code>, then navigate back.
+      </p>
+
+      <div class="alert alert-danger" style="text-align:left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        <div>
+          <strong>Simulated response:</strong><br>
+          <code class="inline-code">HTTP/1.1 404 Not Found</code><br>
+          <code class="inline-code">x-practice-hub: controlled-error-page</code><br>
+          Requested resource: <span data-testid="error-requested-url">/practice/this-page-does-not-exist</span>
+        </div>
+      </div>
+
+      <div class="btn-group" style="justify-content:center">
+        <a class="btn btn-primary" href="../index.html" data-testid="error-go-home">Back to the home page</a>
+        <a class="btn btn-secondary" href="../elements.html" data-testid="error-go-elements">Basic Elements module</a>
+        <button class="btn btn-ghost" type="button" id="error-go-back" data-testid="error-go-back">Browser back</button>
+      </div>
+
+      <p class="text-small text-muted mt-3 mb-0">
+        Assertion hint: <code class="inline-code">expect(page).toHaveTitle(/404/)</code> ·
+        <code class="inline-code">//h1[contains(text(),'404')]</code>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('error-go-back').addEventListener('click', function () {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '../index.html';
+    });
+  </script>
+</body>
+</html>

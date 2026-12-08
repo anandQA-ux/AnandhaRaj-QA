@@ -1,0 +1,38 @@
+{
+  "source": "Automation Testing Practice Hub",
+  "description": "Fictional sample data used for upload, download and JSON parsing practice.",
+  "version": "1.0.0",
+  "demoCredentials": {
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "Test@123",
+    "coupon": "AUTOMATION10"
+  },
+  "employees": [
+    { "id": "EMP1001", "name": "Priya Sharma", "department": "QA", "location": "Chennai", "role": "QA Lead", "salary": 92000, "joiningDate": "2019-04-15", "status": "Active" },
+    { "id": "EMP1002", "name": "Rahul Verma", "department": "QA", "location": "Bengaluru", "role": "SDET", "salary": 78000, "joiningDate": "2020-07-01", "status": "Active" },
+    { "id": "EMP1003", "name": "Sara Ali", "department": "Engineering", "location": "Hyderabad", "role": "Tech Lead", "salary": 118000, "joiningDate": "2017-01-09", "status": "Active" },
+    { "id": "EMP1005", "name": "Neha Gupta", "department": "Product", "location": "Pune", "role": "Product Manager", "salary": 121000, "joiningDate": "2018-03-05", "status": "On Leave" }
+  ],
+  "products": [
+    { "id": "P001", "name": "Wireless Mouse", "category": "Electronics", "price": 24.99, "rating": 4.5, "stock": "In Stock" },
+    { "id": "P002", "name": "Mechanical Keyboard", "category": "Electronics", "price": 89.5, "rating": 4.7, "stock": "In Stock" },
+    { "id": "P006", "name": "USB-C Docking Station", "category": "Accessories", "price": 119.0, "rating": 4.1, "stock": "Out of Stock" }
+  ],
+  "locations": {
+    "India": {
+      "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Trichy"],
+      "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi"]
+    },
+    "United States": {
+      "California": ["San Francisco", "Los Angeles", "San Diego", "San Jose"],
+      "Texas": ["Austin", "Dallas", "Houston", "San Antonio"]
+    }
+  },
+  "expectedResults": {
+    "validLogin": "Login successful! Redirecting to your dashboard…",
+    "lockedAccount": "Account locked: 3 of 3 failed attempts used.",
+    "couponApplied": "Coupon AUTOMATION10 applied: 10% discount.",
+    "orderIdPattern": "ORD-\\d{6}"
+  }
+}

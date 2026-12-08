@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-page="forms" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Six different practice forms with inline validation, dependent fields, confirmation modal and data preview.">
+  <title>Forms Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="forms-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Six independent forms: contact, employee, feedback, address, payment demo and a dependent-field form — each with its own validation rules, preview and confirmation flow."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>What to practise on this page</h4>
+          <ul>
+            <li>Switch between the six form tabs — each tab is a separate <code class="inline-code">&lt;form&gt;</code> with unique IDs.</li>
+            <li>Inline validation fires on <em>blur</em>; full validation fires on <em>submit</em>.</li>
+            <li>The employee form shows a <strong>confirmation modal</strong> before the final submit.</li>
+            <li>The dependent-field form adds and removes fields based on your selections — perfect for waits.</li>
+            <li>Contact-form input is saved to <code class="inline-code">localStorage → ath_form_draft</code> as you type
+                (reload the page and the draft is restored).</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> valid submissions render a green success message plus a
+            read-only <em>form data preview</em>; invalid submissions render a summary block and inline field errors.</span>
+        </div>
+      </div>
+
+      <section class="section" data-testid="forms-section">
+        <div class="tabs" data-tabs data-tabs-scope="forms-panels" role="tablist" aria-label="Practice forms">
+          <button class="tab-btn active" type="button" data-tab="form-contact" id="tab-contact" data-testid="tab-contact" aria-selected="true">Contact form</button>
+          <button class="tab-btn" type="button" data-tab="form-employee" id="tab-employee" data-testid="tab-employee" aria-selected="false">Employee form</button>
+          <button class="tab-btn" type="button" data-tab="form-feedback" id="tab-feedback" data-testid="tab-feedback" aria-selected="false">Feedback form</button>
+          <button class="tab-btn" type="button" data-tab="form-address" id="tab-address" data-testid="tab-address" aria-selected="false">Address form</button>
+          <button class="tab-btn" type="button" data-tab="form-payment" id="tab-payment" data-testid="tab-payment" aria-selected="false">Payment demo</button>
+          <button class="tab-btn" type="button" data-tab="form-dependent" id="tab-dependent" data-testid="tab-dependent" aria-selected="false">Dependent fields</button>
+        </div>
+
+        <div id="forms-panels">
+          <!-- ==================== 1. CONTACT FORM ==================== -->
+          <div class="tab-panel active" id="form-contact" role="tabpanel" aria-labelledby="tab-contact">
+            <h3>1 · Contact form</h3>
+            <p class="text-small">Auto-complete subject field, character counter, localStorage draft and an inline success message.</p>
+            <div class="error-summary hidden" id="contact-error-summary" data-testid="contact-error-summary"></div>
+
+            <form id="contact-form" name="contactForm" novalidate data-testid="contact-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contact-name">Full name <span class="req">*</span></label>
+                  <input type="text" id="contact-name" name="fullName" class="form-control" placeholder="Your full name"
+                         data-testid="contact-name" aria-label="Full name" required maxlength="40">
+                  <span class="error-msg" id="contact-name-error" data-testid="contact-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email <span class="req">*</span></label>
+                  <input type="email" id="contact-email" name="email" class="form-control" placeholder="name@example.com"
+                         data-testid="contact-email" aria-label="Email" required>
+                  <span class="error-msg" id="contact-email-error" data-testid="contact-email-error"></span>
+                </div>
+                <div class="field">
+                  <label for="contact-phone">Phone</label>
+                  <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="9876543210"
+                         data-testid="contact-phone" aria-label="Phone number" maxlength="10">
+                  <span class="error-msg" id="contact-phone-error"></span>
+                </div>
+                <div class="field autosuggest" id="subject-autosuggest">
+                  <label for="contact-subject">Subject <span class="req">*</span> <span class="hint">(auto-complete)</span></label>
+                  <input type="text" id="contact-subject" name="subject" class="form-control"
+                         placeholder="Start typing: aut, loc, wai…" data-testid="contact-subject"
+                         aria-label="Subject" autocomplete="off" role="combobox" aria-expanded="false"
+                         aria-controls="subject-suggestions" required>
+                  <ul class="suggest-list" id="subject-suggestions" role="listbox" aria-label="Subject suggestions"></ul>
+                  <span class="error-msg" id="contact-subject-error" data-testid="contact-subject-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label for="contact-message">Message <span class="req">*</span></label>
+                  <textarea id="contact-message" name="message" class="form-control" rows="4" data-counter="300"
+                            placeholder="Describe your question (minimum 20 characters)" data-testid="contact-message"
+                            aria-label="Message" required minlength="20" maxlength="300"></textarea>
+                  <span class="error-msg" id="contact-message-error" data-testid="contact-message-error"></span>
+                </div>
+                <div class="field">
+                  <label class="form-label" for="contact-priority">Priority</label>
+                  <select id="contact-priority" name="priority" class="form-control" data-testid="contact-priority" aria-label="Priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="form-label" for="contact-contact-back">Preferred response</label>
+                  <div class="check-inline-group" id="contact-contact-back">
+                    <label class="check"><input type="radio" name="responseVia" value="email" checked data-testid="contact-via-email"> Email</label>
+                    <label class="check"><input type="radio" name="responseVia" value="phone" data-testid="contact-via-phone"> Phone</label>
+                  </div>
+                </div>
+                <div class="field span-2">
+                  <label class="switch" for="contact-copy">
+                    <input type="checkbox" id="contact-copy" name="sendCopy" data-testid="contact-send-copy">
+                    <span class="track"></span> Send me a copy of this message
+                  </label>
+                </div>
+              </div>
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="contact-submit" data-testid="contact-submit">Send message</button>
+                <button class="btn btn-secondary" type="reset" id="contact-reset" data-testid="contact-reset">Reset</button>
+                <button class="btn btn-ghost" type="button" id="contact-clear-draft" data-testid="contact-clear-draft">Clear saved draft</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="contact-result" data-testid="contact-result" role="status" aria-live="polite">No submission yet.</div>
+            <div id="contact-preview" class="mt-2"></div>
+          </div>
+
+          <!-- ==================== 2. EMPLOYEE FORM ==================== -->
+          <div class="tab-panel" id="form-employee" role="tabpanel" aria-labelledby="tab-employee">
+            <h3>2 · Employee form</h3>
+            <p class="text-small">Numbers, date fields, a range slider, a dependent manager list and a confirmation modal before submit.</p>
+            <div class="error-summary hidden" id="employee-error-summary" data-testid="employee-error-summary"></div>
+
+            <form id="employee-form" name="employeeForm" novalidate data-testid="employee-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="employee-id">Employee ID <span class="req">*</span></label>
+                  <input type="text" id="employee-id" name="employeeId" class="form-control" placeholder="EMP1001"
+                         data-testid="employee-id" aria-label="Employee ID" required pattern="EMP\d{4}"
+                         title="Format: EMP followed by 4 digits">
+                  <span class="hint">Format <code class="inline-code">EMP1001</code></span>
+                  <span class="error-msg" id="employee-id-error" data-testid="employee-id-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-name">Employee name <span class="req">*</span></label>
+                  <input type="text" id="employee-name" name="employeeName" class="form-control" placeholder="Priya Sharma"
+                         data-testid="employee-name" aria-label="Employee name" required maxlength="40">
+                  <span class="error-msg" id="employee-name-error" data-testid="employee-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-department">Department <span class="req">*</span></label>
+                  <select id="employee-department" name="department" class="form-control" data-testid="employee-department"
+                          aria-label="Department" required>
+                    <option value="">-- Select department --</option>
+                    <option value="QA">QA</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Product">Product</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Human Resources">Human Resources</option>
+                  </select>
+                  <span class="error-msg" id="employee-department-error" data-testid="employee-department-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-manager">Reporting manager <span class="req">*</span> <span class="hint">(depends on department)</span></label>
+                  <select id="employee-manager" name="manager" class="form-control" data-testid="employee-manager"
+                          aria-label="Reporting manager" required disabled>
+                    <option value="">-- Select department first --</option>
+                  </select>
+                  <span class="error-msg" id="employee-manager-error" data-testid="employee-manager-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-salary">Annual salary (USD) <span class="req">*</span></label>
+                  <input type="number" id="employee-salary" name="salary" class="form-control" placeholder="65000"
+                         data-testid="employee-salary" aria-label="Annual salary" min="20000" max="500000" step="500" required>
+                  <span class="hint">Allowed range: 20,000 – 500,000</span>
+                  <span class="error-msg" id="employee-salary-error" data-testid="employee-salary-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-joining-date">Joining date <span class="req">*</span></label>
+                  <input type="date" id="employee-joining-date" name="joiningDate" class="form-control"
+                         data-testid="employee-joining-date" aria-label="Joining date" required>
+                  <span class="error-msg" id="employee-joining-date-error" data-testid="employee-joining-date-error"></span>
+                </div>
+                <div class="field">
+                  <label for="employee-experience">Experience: <strong><span id="experience-output" data-testid="experience-output">5</span> years</strong></label>
+                  <input type="range" id="employee-experience" name="experience" min="0" max="30" value="5" step="1"
+                         data-output="experience-output" data-testid="employee-experience" aria-label="Years of experience">
+                </div>
+                <div class="field">
+                  <label class="form-label">Employment type <span class="req">*</span></label>
+                  <div class="check-inline-group" id="employment-type-group">
+                    <label class="check"><input type="radio" name="employmentType" value="Full-time" data-testid="employment-fulltime"> Full-time</label>
+                    <label class="check"><input type="radio" name="employmentType" value="Contract" data-testid="employment-contract"> Contract</label>
+                    <label class="check"><input type="radio" name="employmentType" value="Intern" data-testid="employment-intern"> Intern</label>
+                  </div>
+                  <span class="error-msg" id="employee-employmentType-error" data-testid="employee-employment-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label class="switch" for="employee-remote">
+                    <input type="checkbox" id="employee-remote" name="remote" data-testid="employee-remote">
+                    <span class="track"></span> Remote employee
+                  </label>
+                </div>
+              </div>
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="employee-submit" data-testid="employee-submit">Save employee</button>
+                <button class="btn btn-secondary" type="reset" id="employee-reset" data-testid="employee-reset">Reset</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="employee-result" data-testid="employee-result" role="status" aria-live="polite">No submission yet.</div>
+            <div id="employee-preview" class="mt-2"></div>
+          </div>
+
+          <!-- ==================== 3. FEEDBACK FORM ==================== -->
+          <div class="tab-panel" id="form-feedback" role="tabpanel" aria-labelledby="tab-feedback">
+            <h3>3 · Feedback form</h3>
+            <p class="text-small">Star rating radio group, multi-select, NPS slider and a conditional “what went wrong?” field.</p>
+            <div class="error-summary hidden" id="feedback-error-summary" data-testid="feedback-error-summary"></div>
+
+            <form id="feedback-form" name="feedbackForm" novalidate data-testid="feedback-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="feedback-name">Your name</label>
+                  <input type="text" id="feedback-name" name="name" class="form-control" placeholder="Optional"
+                         data-testid="feedback-name" aria-label="Your name">
+                </div>
+                <div class="field">
+                  <label for="feedback-module">Module reviewed <span class="req">*</span></label>
+                  <select id="feedback-module" name="module" class="form-control" data-testid="feedback-module"
+                          aria-label="Module reviewed" required>
+                    <option value="">-- Select module --</option>
+                    <option value="Login">Login</option>
+                    <option value="Tables">Tables</option>
+                    <option value="Dropdowns">Dropdowns</option>
+                    <option value="Dynamic Elements">Dynamic Elements</option>
+                    <option value="E-commerce">E-commerce</option>
+                  </select>
+                  <span class="error-msg" id="feedback-module-error" data-testid="feedback-module-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label class="form-label">Overall rating <span class="req">*</span></label>
+                  <div class="check-inline-group" id="feedback-rating" data-testid="feedback-rating">
+                    <label class="check"><input type="radio" name="rating" value="1" data-testid="rating-1"> 1 ★ Poor</label>
+                    <label class="check"><input type="radio" name="rating" value="2" data-testid="rating-2"> 2 ★</label>
+                    <label class="check"><input type="radio" name="rating" value="3" data-testid="rating-3"> 3 ★ Average</label>
+                    <label class="check"><input type="radio" name="rating" value="4" data-testid="rating-4"> 4 ★</label>
+                    <label class="check"><input type="radio" name="rating" value="5" data-testid="rating-5"> 5 ★ Excellent</label>
+                  </div>
+                  <span class="error-msg" id="feedback-rating-error" data-testid="feedback-rating-error"></span>
+                </div>
+                <div class="field hidden" id="feedback-issue-wrap" data-testid="feedback-issue-wrap">
+                  <label for="feedback-issue">What went wrong? <span class="req">*</span>
+                    <span class="hint">(appears for ratings 1–2)</span></label>
+                  <textarea id="feedback-issue" name="issue" class="form-control" rows="3"
+                            placeholder="Tell us what to improve" data-testid="feedback-issue" aria-label="What went wrong"></textarea>
+                  <span class="error-msg" id="feedback-issue-error" data-testid="feedback-issue-error"></span>
+                </div>
+                <div class="field">
+                  <label for="feedback-topics">Topics you practised <span class="hint">(multi-select, Ctrl/Cmd + click)</span></label>
+                  <select id="feedback-topics" name="topics" class="form-control" multiple size="5"
+                          data-testid="feedback-topics" aria-label="Topics practised">
+                    <option value="XPath">XPath</option>
+                    <option value="CSS Selectors">CSS Selectors</option>
+                    <option value="Waits">Waits</option>
+                    <option value="Frames">Frames</option>
+                    <option value="Alerts">Alerts</option>
+                    <option value="Uploads">Uploads</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="feedback-nps">How likely are you to recommend this hub?
+                    <strong><span id="nps-output" data-testid="nps-output">7</span>/10</strong></label>
+                  <input type="range" id="feedback-nps" name="nps" min="0" max="10" value="7"
+                         data-output="nps-output" data-testid="feedback-nps" aria-label="Net promoter score">
+                </div>
+                <div class="field span-2">
+                  <label for="feedback-comments">Additional comments</label>
+                  <textarea id="feedback-comments" name="comments" class="form-control" rows="3" data-counter="250"
+                            data-testid="feedback-comments" aria-label="Additional comments" maxlength="250"></textarea>
+                </div>
+              </div>
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="feedback-submit" data-testid="feedback-submit">Submit feedback</button>
+                <button class="btn btn-secondary" type="reset" id="feedback-reset" data-testid="feedback-reset">Reset</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="feedback-result" data-testid="feedback-result" role="status" aria-live="polite">No submission yet.</div>
+            <div id="feedback-preview" class="mt-2"></div>
+          </div>
+
+          <!-- ==================== 4. ADDRESS FORM ==================== -->
+          <div class="tab-panel" id="form-address" role="tabpanel" aria-labelledby="tab-address">
+            <h3>4 · Address form</h3>
+            <p class="text-small">Cascading country → state → city, “same as billing” copy behaviour and postal-code validation.</p>
+            <div class="error-summary hidden" id="address-error-summary" data-testid="address-error-summary"></div>
+
+            <form id="address-form" name="addressForm" novalidate data-testid="address-form">
+              <h4 class="mt-2">Billing address</h4>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="address-line1">Address line 1 <span class="req">*</span></label>
+                  <input type="text" id="address-line1" name="line1" class="form-control" placeholder="House / flat number"
+                         data-testid="address-line1" aria-label="Address line 1" required>
+                  <span class="error-msg" id="address-line1-error" data-testid="address-line1-error"></span>
+                </div>
+                <div class="field">
+                  <label for="address-line2">Address line 2</label>
+                  <input type="text" id="address-line2" name="line2" class="form-control" placeholder="Street / area"
+                         data-testid="address-line2" aria-label="Address line 2">
+                </div>
+                <div class="field">
+                  <label for="address-country">Country <span class="req">*</span></label>
+                  <select id="address-country" name="country" class="form-control" data-testid="address-country"
+                          aria-label="Country" required>
+                    <option value="">-- Select country --</option>
+                    <option value="India">India</option>
+                    <option value="United States">United States</option>
+                    <option value="Australia">Australia</option>
+                  </select>
+                  <span class="error-msg" id="address-country-error" data-testid="address-country-error"></span>
+                </div>
+                <div class="field">
+                  <label for="address-state">State <span class="req">*</span></label>
+                  <select id="address-state" name="state" class="form-control" data-testid="address-state"
+                          aria-label="State" required disabled>
+                    <option value="">-- Select country first --</option>
+                  </select>
+                  <span class="error-msg" id="address-state-error" data-testid="address-state-error"></span>
+                </div>
+                <div class="field">
+                  <label for="address-city">City <span class="req">*</span></label>
+                  <select id="address-city" name="city" class="form-control" data-testid="address-city"
+                          aria-label="City" required disabled>
+                    <option value="">-- Select state first --</option>
+                  </select>
+                  <span class="error-msg" id="address-city-error" data-testid="address-city-error"></span>
+                </div>
+                <div class="field">
+                  <label for="address-postal">Postal code <span class="req">*</span></label>
+                  <input type="text" id="address-postal" name="postal" class="form-control" placeholder="600001"
+                         data-testid="address-postal" aria-label="Postal code" maxlength="6" required>
+                  <span class="error-msg" id="address-postal-error" data-testid="address-postal-error"></span>
+                </div>
+              </div>
+
+              <div class="field mt-2">
+                <label class="check" for="address-same">
+                  <input type="checkbox" id="address-same" name="sameAsBilling" checked data-testid="address-same-as-billing">
+                  Shipping address is the same as the billing address
+                </label>
+              </div>
+
+              <div id="shipping-block" class="subsection hidden" data-testid="shipping-block">
+                <h4>Shipping address</h4>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="shipping-line1">Address line 1 <span class="req">*</span></label>
+                    <input type="text" id="shipping-line1" name="shipLine1" class="form-control"
+                           data-testid="shipping-line1" aria-label="Shipping address line 1">
+                    <span class="error-msg" id="shipping-line1-error" data-testid="shipping-line1-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="shipping-city">City <span class="req">*</span></label>
+                    <input type="text" id="shipping-city" name="shipCity" class="form-control"
+                           data-testid="shipping-city" aria-label="Shipping city">
+                    <span class="error-msg" id="shipping-city-error" data-testid="shipping-city-error"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="address-submit" data-testid="address-submit">Save address</button>
+                <button class="btn btn-secondary" type="reset" id="address-reset" data-testid="address-reset">Reset</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="address-result" data-testid="address-result" role="status" aria-live="polite">No submission yet.</div>
+            <div id="address-preview" class="mt-2"></div>
+          </div>
+
+          <!-- ==================== 5. PAYMENT DEMO FORM ==================== -->
+          <div class="tab-panel" id="form-payment" role="tabpanel" aria-labelledby="tab-payment">
+            <h3>5 · Payment demo form</h3>
+            <div class="alert alert-warning">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0"/><path d="M12 9v4M12 17h.01"/></svg>
+              <div><strong>Never enter real card details.</strong> This form is a simulation: nothing is sent anywhere,
+                nothing is stored, and only the fictional test number <code class="inline-code">4111 1111 1111 1111</code>
+                is accepted.</div>
+            </div>
+            <div class="error-summary hidden" id="payment-error-summary" data-testid="payment-error-summary"></div>
+
+            <form id="payment-form" name="paymentForm" novalidate data-testid="payment-form" autocomplete="off">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label class="form-label">Payment method <span class="req">*</span></label>
+                  <div class="check-inline-group" id="payment-method-group" data-testid="payment-method-group">
+                    <label class="check"><input type="radio" name="method" value="card" checked data-testid="pay-card"> Demo card</label>
+                    <label class="check"><input type="radio" name="method" value="upi" data-testid="pay-upi"> Demo UPI</label>
+                    <label class="check"><input type="radio" name="method" value="netbanking" data-testid="pay-netbanking"> Demo net banking</label>
+                  </div>
+                </div>
+
+                <div class="field" id="card-number-wrap">
+                  <label for="payment-card-number">Card number <span class="req">*</span></label>
+                  <input type="text" id="payment-card-number" name="cardNumber" class="form-control"
+                         placeholder="4111 1111 1111 1111" data-testid="payment-card-number"
+                         aria-label="Demo card number" maxlength="19" inputmode="numeric">
+                  <span class="hint">Only the fictional test number is accepted</span>
+                  <span class="error-msg" id="payment-card-number-error" data-testid="payment-card-number-error"></span>
+                </div>
+                <div class="field" id="card-name-wrap">
+                  <label for="payment-card-name">Name on card <span class="req">*</span></label>
+                  <input type="text" id="payment-card-name" name="cardName" class="form-control" placeholder="TEST USER"
+                         data-testid="payment-card-name" aria-label="Name on card" maxlength="30">
+                  <span class="error-msg" id="payment-card-name-error" data-testid="payment-card-name-error"></span>
+                </div>
+                <div class="field" id="card-expiry-wrap">
+                  <label for="payment-expiry">Expiry (MM/YY) <span class="req">*</span></label>
+                  <input type="text" id="payment-expiry" name="expiry" class="form-control" placeholder="12/29"
+                         data-testid="payment-expiry" aria-label="Card expiry" maxlength="5">
+                  <span class="error-msg" id="payment-expiry-error" data-testid="payment-expiry-error"></span>
+                </div>
+                <div class="field" id="card-cvv-wrap">
+                  <label for="payment-cvv">CVV <span class="req">*</span></label>
+                  <input type="password" id="payment-cvv" name="cvv" class="form-control" placeholder="123"
+                         data-testid="payment-cvv" aria-label="Card CVV" maxlength="3" inputmode="numeric">
+                  <span class="hint">Masked field — never written to the event log</span>
+                  <span class="error-msg" id="payment-cvv-error" data-testid="payment-cvv-error"></span>
+                </div>
+
+                <div class="field hidden" id="upi-wrap">
+                  <label for="payment-upi">Demo UPI ID <span class="req">*</span></label>
+                  <input type="text" id="payment-upi" name="upi" class="form-control" placeholder="testuser@democheck"
+                         data-testid="payment-upi" aria-label="UPI ID">
+                  <span class="error-msg" id="payment-upi-error" data-testid="payment-upi-error"></span>
+                </div>
+
+                <div class="field hidden" id="netbanking-wrap">
+                  <label for="payment-bank">Demo bank <span class="req">*</span></label>
+                  <select id="payment-bank" name="bank" class="form-control" data-testid="payment-bank" aria-label="Demo bank">
+                    <option value="">-- Select bank --</option>
+                    <option value="Practice Bank">Practice Bank</option>
+                    <option value="Automation Savings">Automation Savings</option>
+                    <option value="QA Credit Union">QA Credit Union</option>
+                  </select>
+                  <span class="error-msg" id="payment-bank-error" data-testid="payment-bank-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="payment-amount">Amount (USD) <span class="req">*</span></label>
+                  <input type="number" id="payment-amount" name="amount" class="form-control" value="99.99"
+                         min="1" max="10000" step="0.01" data-testid="payment-amount" aria-label="Amount">
+                  <span class="error-msg" id="payment-amount-error" data-testid="payment-amount-error"></span>
+                </div>
+                <div class="field span-2">
+                  <label class="check" for="payment-terms">
+                    <input type="checkbox" id="payment-terms" name="terms" data-testid="payment-terms">
+                    I understand this is a simulated payment <span class="req">*</span>
+                  </label>
+                  <span class="error-msg" id="payment-terms-error" data-testid="payment-terms-error"></span>
+                </div>
+              </div>
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="payment-submit" data-testid="payment-submit">Pay (simulated)</button>
+                <button class="btn btn-secondary" type="reset" id="payment-reset" data-testid="payment-reset">Reset</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="payment-result" data-testid="payment-result" role="status" aria-live="polite">No payment attempt yet.</div>
+            <div id="payment-preview" class="mt-2"></div>
+          </div>
+
+          <!-- ==================== 6. DEPENDENT FIELD FORM ==================== -->
+          <div class="tab-panel" id="form-dependent" role="tabpanel" aria-labelledby="tab-dependent">
+            <h3>6 · Dependent / dynamic field form</h3>
+            <p class="text-small">Fields appear, disappear and are added at runtime — ideal for explicit-wait practice.</p>
+
+            <form id="dependent-form" name="dependentForm" novalidate data-testid="dependent-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="dependent-account-type">Account type <span class="req">*</span></label>
+                  <select id="dependent-account-type" name="accountType" class="form-control"
+                          data-testid="dependent-account-type" aria-label="Account type" required>
+                    <option value="">-- Select type --</option>
+                    <option value="individual">Individual</option>
+                    <option value="company">Company</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="error-msg" id="dependent-account-type-error" data-testid="dependent-account-type-error"></span>
+                </div>
+
+                <div class="field hidden" id="dependent-individual-wrap" data-testid="dependent-individual-wrap">
+                  <label for="dependent-pan">Individual tax ID <span class="req">*</span></label>
+                  <input type="text" id="dependent-pan" name="taxId" class="form-control" placeholder="ABCDE1234F"
+                         data-testid="dependent-pan" aria-label="Individual tax ID">
+                  <span class="error-msg" id="dependent-pan-error" data-testid="dependent-pan-error"></span>
+                </div>
+
+                <div class="field hidden" id="dependent-company-wrap" data-testid="dependent-company-wrap">
+                  <label for="dependent-company">Company name <span class="req">*</span></label>
+                  <input type="text" id="dependent-company" name="companyName" class="form-control"
+                         placeholder="Practice Labs Pvt Ltd" data-testid="dependent-company" aria-label="Company name">
+                  <span class="error-msg" id="dependent-company-error" data-testid="dependent-company-error"></span>
+                </div>
+
+                <div class="field hidden" id="dependent-other-wrap" data-testid="dependent-other-wrap">
+                  <label for="dependent-other">Please specify <span class="req">*</span></label>
+                  <input type="text" id="dependent-other" name="otherType" class="form-control"
+                         placeholder="Describe the account type" data-testid="dependent-other" aria-label="Other account type">
+                  <span class="error-msg" id="dependent-other-error" data-testid="dependent-other-error"></span>
+                </div>
+
+                <div class="field">
+                  <label class="check" for="dependent-has-gst">
+                    <input type="checkbox" id="dependent-has-gst" name="hasGst" data-testid="dependent-has-gst">
+                    I have a tax registration number
+                  </label>
+                </div>
+
+                <div class="field hidden" id="dependent-gst-wrap" data-testid="dependent-gst-wrap">
+                  <label for="dependent-gst">Tax registration number <span class="req">*</span></label>
+                  <input type="text" id="dependent-gst" name="gst" class="form-control" placeholder="33ABCDE1234F1Z5"
+                         data-testid="dependent-gst" aria-label="Tax registration number">
+                  <span class="error-msg" id="dependent-gst-error" data-testid="dependent-gst-error"></span>
+                </div>
+              </div>
+
+              <div class="subsection mt-2">
+                <h4>Dynamically added contacts</h4>
+                <p class="text-small">Each click adds a new row with an incrementing ID:
+                  <code class="inline-code">contact-row-1</code>, <code class="inline-code">contact-row-2</code>…</p>
+                <div id="dynamic-rows" data-testid="dynamic-rows"></div>
+                <div class="btn-group mt-2">
+                  <button class="btn btn-sm btn-primary" type="button" id="add-contact-row" data-testid="add-contact-row">+ Add contact row</button>
+                  <button class="btn btn-sm btn-secondary" type="button" id="remove-contact-row" data-testid="remove-contact-row">− Remove last row</button>
+                  <button class="btn btn-sm btn-ghost" type="button" id="add-delayed-field" data-testid="add-delayed-field">Add field after 3 seconds</button>
+                </div>
+                <div id="delayed-field-slot" class="mt-2" data-testid="delayed-field-slot"></div>
+              </div>
+
+              <div class="btn-group mt-2">
+                <button class="btn btn-primary" type="submit" id="dependent-submit" data-testid="dependent-submit">Submit</button>
+                <button class="btn btn-secondary" type="reset" id="dependent-reset" data-testid="dependent-reset">Reset</button>
+              </div>
+            </form>
+            <div class="result-box mt-2" id="dependent-result" data-testid="dependent-result" role="status" aria-live="polite">No submission yet.</div>
+            <div id="dependent-preview" class="mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <!-- ======================= CONFIRMATION MODAL (employee form) ======================= -->
+  <div class="modal-backdrop" id="employee-confirm-modal" aria-hidden="true" data-testid="employee-confirm-modal" data-static-backdrop="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="employee-confirm-title">
+      <div class="modal-header">
+        <span class="m-ico info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        </span>
+        <h4 id="employee-confirm-title">Confirm employee details</h4>
+        <button class="modal-close" type="button" data-close-modal="employee-confirm-modal"
+                aria-label="Close confirmation dialog" data-testid="employee-confirm-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-small">Review the details before saving. Nothing is submitted until you press
+          <strong>Confirm &amp; save</strong>.</p>
+        <div class="table-wrap">
+          <table class="data-table compact" id="employee-confirm-table" data-testid="employee-confirm-table">
+            <tbody id="employee-confirm-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="employee-confirm-modal" data-testid="employee-confirm-cancel">Go back and edit</button>
+        <button class="btn btn-primary" type="button" id="employee-confirm-save" data-testid="employee-confirm-save">Confirm &amp; save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

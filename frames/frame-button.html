@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Buttons | Practice Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>body { background: transparent; padding: 1rem; }</style>
+</head>
+<body data-testid="frame-button-body">
+  <h3 id="frame-button-heading" data-testid="frame-button-heading">Frame 2 — Buttons inside an iFrame</h3>
+  <p class="text-small text-muted">
+    Frame id <code class="inline-code">button-frame</code>, name <code class="inline-code">buttonFrame</code>.
+  </p>
+
+  <div class="btn-group">
+    <button class="btn btn-sm btn-primary" type="button" id="frame-click-button" data-testid="frame-click-button">Click me</button>
+    <button class="btn btn-sm btn-info" type="button" id="frame-double-click" data-testid="frame-double-click">Double-click me</button>
+    <button class="btn btn-sm btn-secondary" type="button" id="frame-disabled-button" disabled data-testid="frame-disabled-button">Disabled</button>
+    <button class="btn btn-sm btn-warning" type="button" id="frame-alert-button" data-testid="frame-alert-button">Alert inside frame</button>
+  </div>
+
+  <div class="btn-group mt-2">
+    <button class="btn btn-sm btn-success" type="button" id="frame-delayed-button" disabled data-testid="frame-delayed-button">Enabled in 4s…</button>
+    <button class="btn btn-sm btn-ghost" type="button" id="frame-restart-delay" data-testid="frame-restart-delay">Restart 4s timer</button>
+  </div>
+
+  <label class="check mt-2" for="frame-checkbox">
+    <input type="checkbox" id="frame-checkbox" data-testid="frame-checkbox"> Checkbox inside the frame
+  </label>
+
+  <div class="field mt-2">
+    <label for="frame-text">Text field inside the frame</label>
+    <input type="text" id="frame-text" class="form-control" placeholder="Type inside the frame"
+           data-testid="frame-text" aria-label="Text field inside the button frame">
+  </div>
+
+  <div class="result-box mt-2" id="frame-button-result" data-testid="frame-button-result" role="status" aria-live="polite">
+    No button pressed inside this frame yet.
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const result = document.getElementById('frame-button-result');
+      let clicks = 0;
+
+      function report(text, type) {
+        result.className = 'result-box ' + (type || 'info');
+        result.textContent = text;
+        try {
+          window.parent.postMessage({ athFrameMessage: true, frame: 'button-frame', text: text }, '*');
+        } catch (e) { /* ignore */ }
+      }
+
+      document.getElementById('frame-click-button').addEventListener('click', function () {
+        clicks++;
+        report('Button inside the frame clicked ' + clicks + ' time(s).', 'success');
+      });
+
+      document.getElementById('frame-double-click').addEventListener('dblclick', function () {
+        report('Double click detected inside the frame.', 'success');
+      });
+
+      document.getElementById('frame-alert-button').addEventListener('click', function () {
+        window.alert('This native alert was triggered from INSIDE an iframe.');
+        report('Native alert from inside the frame was accepted.', 'success');
+      });
+
+      document.getElementById('frame-checkbox').addEventListener('change', function (ev) {
+        report('Frame checkbox is now ' + (ev.target.checked ? 'checked' : 'unchecked') + '.', 'info');
+      });
+
+      document.getElementById('frame-text').addEventListener('change', function (ev) {
+        report('Frame text field value: "' + ev.target.value + '"', 'info');
+      });
+
+      function startDelay() {
+        const btn = document.getElementById('frame-delayed-button');
+        btn.disabled = true;
+        let left = 4;
+        btn.textContent = 'Enabled in ' + left + 's…';
+        const timer = setInterval(function () {
+          left--;
+          if (left > 0) {
+            btn.textContent = 'Enabled in ' + left + 's…';
+          } else {
+            clearInterval(timer);
+            btn.disabled = false;
+            btn.textContent = 'Now clickable inside frame';
+            report('The delayed button inside the frame became clickable after 4 seconds.', 'success');
+          }
+        }, 1000);
+      }
+      document.getElementById('frame-delayed-button').addEventListener('click', function () {
+        report('Delayed frame button clicked successfully.', 'success');
+      });
+      document.getElementById('frame-restart-delay').addEventListener('click', startDelay);
+      startDelay();
+    })();
+  </script>
+</body>
+</html>

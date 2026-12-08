@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-page="dynamic-elements" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Synchronisation practice: delayed elements, dynamic IDs, progress bars, skeleton loaders, lazy loading, stale elements and blocking overlays.">
+  <title>Dynamic Elements &amp; Waits | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="dynamic-elements-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Nineteen synchronisation scenarios with a Restart button on every one: appearing and disappearing elements, dynamic attributes, progress bars, skeletons, lazy loading, stale references, blocking overlays and a moving target."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>Never use Thread.sleep here</h4>
+          <ul>
+            <li>Wait for <em>visibility</em>: <code class="inline-code">visibilityOfElementLocated(By.id("delayed-element"))</code></li>
+            <li>Wait for <em>invisibility</em>: <code class="inline-code">invisibilityOfElementLocated(By.id("disappearing-element"))</code></li>
+            <li>Wait for <em>clickability</em>: <code class="inline-code">elementToBeClickable(By.id("enable-after-delay"))</code></li>
+            <li>Wait for <em>text</em>: <code class="inline-code">textToBe(By.id("auto-status"), "Completed")</code></li>
+            <li>Wait for <em>attribute</em>: <code class="inline-code">attributeToBe(By.id("progress-bar-demo"), "data-progress", "100")</code></li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> every scenario ends in a stable state you can assert
+            on, and can be replayed with its own <em>Restart</em> button.</span>
+        </div>
+      </div>
+
+      <!-- 1 · APPEAR / DISAPPEAR / ENABLE -->
+      <section class="section" data-testid="visibility-section">
+        <div class="section-head">
+          <div><h2>1 · Appearing, disappearing and enabling</h2>
+            <p>Three classic explicit-wait targets, all with restart buttons.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="subsection">
+            <h4>Appears after 3 seconds</h4>
+            <div id="delayed-element-slot" data-testid="delayed-element-slot" style="min-height:70px">
+              <div class="loading-block"><span class="spinner dark"></span> Loading…</div>
+            </div>
+            <button class="btn btn-xs btn-secondary" type="button" id="restart-appear" data-testid="restart-appear">Restart test</button>
+          </div>
+
+          <div class="subsection">
+            <h4>Disappears after 5 seconds</h4>
+            <div id="disappearing-slot" style="min-height:70px">
+              <div class="alert alert-warning mb-0" id="disappearing-element" data-testid="disappearing-element">
+                I will disappear in <strong id="disappear-counter" data-testid="disappear-counter">5</strong>s
+              </div>
+            </div>
+            <button class="btn btn-xs btn-secondary" type="button" id="restart-disappear" data-testid="restart-disappear">Restart test</button>
+          </div>
+
+          <div class="subsection">
+            <h4>Enabled after 4 seconds</h4>
+            <div style="min-height:70px">
+              <button class="btn btn-primary btn-block" type="button" id="enable-after-delay" disabled
+                      data-testid="enable-after-delay" aria-label="Button enabled after four seconds">
+                Enabled in 4s…
+              </button>
+              <p class="text-small text-muted mt-1" id="enable-status" data-testid="enable-status">State: disabled</p>
+            </div>
+            <button class="btn btn-xs btn-secondary" type="button" id="restart-enable" data-testid="restart-enable">Restart test</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · CHANGING TEXT AND ATTRIBUTES -->
+      <section class="section" data-testid="changing-section">
+        <div class="section-head">
+          <div><h2>2 · Changing text, IDs, classes and attributes</h2>
+            <p>The ID changes on every page load, the class rotates, and the status text walks through a pipeline.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Automatically changing text</h4>
+            <p>Pipeline status:
+              <strong id="auto-status" data-testid="auto-status" aria-live="polite">Idle</strong></p>
+            <p class="text-small text-muted">Sequence: Idle → Queued → Building → Testing → Deploying → Completed</p>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-primary" type="button" id="start-pipeline" data-testid="start-pipeline">Start pipeline</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-pipeline" data-testid="restart-pipeline">Restart test</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Dynamic ID (changes on every reload)</h4>
+            <button class="btn btn-sm btn-primary" type="button" id="dyn-000000" data-testid="dynamic-id-target"
+                    aria-label="Button with a dynamic identifier">Click me — my ID keeps changing</button>
+            <p class="text-small mt-1">Current ID:
+              <code class="inline-code" id="dyn-id-value" data-testid="dyn-id-value">dyn-000000</code></p>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-secondary" type="button" id="regenerate-dyn-id" data-testid="regenerate-dyn-id">Regenerate ID</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Dynamic class names</h4>
+            <div id="dynamic-class-box" class="action-box state-idle" data-testid="dynamic-class-box"
+                 data-state="idle">class: action-box state-idle</div>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-primary" type="button" id="rotate-class" data-testid="rotate-class">Rotate class</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Auto-refreshing status</h4>
+            <p>Build health: <span class="status-pill active" id="auto-refresh-status" data-testid="auto-refresh-status">Healthy</span></p>
+            <p class="text-small text-muted">Refreshed every 3 seconds · updates:
+              <strong id="refresh-count" data-testid="refresh-count">0</strong></p>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-primary" type="button" id="toggle-auto-refresh" data-testid="toggle-auto-refresh">Start auto refresh</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · LOADERS -->
+      <section class="section" data-testid="loaders-section">
+        <div class="section-head">
+          <div><h2>3 · Progress bar, spinner and skeleton loader</h2>
+            <p>Three different “work in progress” indicators with deterministic end states.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="subsection">
+            <h4>Progress bar</h4>
+            <div id="progress-bar-demo" data-progress="0" data-testid="progress-bar-demo">
+              <div class="progress"><div class="progress-bar striped" style="width:0%"></div></div>
+              <p class="text-small mt-1">Progress: <strong id="progress-value" data-testid="progress-value">0%</strong></p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-primary" type="button" id="start-progress" data-testid="start-progress">Start upload</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-progress" data-testid="restart-progress">Restart test</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Loading spinner</h4>
+            <div id="spinner-slot" style="min-height:80px" data-testid="spinner-slot">
+              <p class="text-small text-muted">Press “Load” to show the spinner for 3 seconds.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-primary" type="button" id="start-spinner" data-testid="start-spinner">Load</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Skeleton loader</h4>
+            <div id="skeleton-slot" style="min-height:120px" data-testid="skeleton-slot"></div>
+            <div class="btn-group">
+              <button class="btn btn-xs btn-primary" type="button" id="start-skeleton" data-testid="start-skeleton">Load card (3s)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · DELAYED DATA -->
+      <section class="section" data-testid="delayed-data-section">
+        <div class="section-head">
+          <div><h2>4 · Delayed dropdown and delayed table data</h2>
+            <p>Options and rows arrive after a wait — assert on the option/row count, not on a sleep.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Delayed dropdown options (3s)</h4>
+            <div class="field">
+              <label for="delayed-dropdown">Test environment</label>
+              <select id="delayed-dropdown" class="form-control" disabled data-testid="delayed-dropdown" aria-label="Delayed dropdown">
+                <option value="">-- Loading options… --</option>
+              </select>
+            </div>
+            <button class="btn btn-xs btn-secondary mt-1" type="button" id="restart-delayed-dropdown" data-testid="restart-delayed-dropdown">Restart test</button>
+          </div>
+
+          <div class="subsection">
+            <h4>Delayed table rows (3s)</h4>
+            <div class="table-wrap">
+              <table class="data-table compact" id="delayed-table" data-testid="delayed-table">
+                <thead><tr><th>ID</th><th>Suite</th><th>Status</th></tr></thead>
+                <tbody id="delayed-table-body">
+                  <tr><td colspan="3" class="text-center text-muted">Loading rows…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-xs btn-secondary mt-1" type="button" id="restart-delayed-table" data-testid="restart-delayed-table">Restart test</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · SCROLL / LAZY LOAD -->
+      <section class="section" data-testid="lazy-section">
+        <div class="section-head">
+          <div><h2>5 · Scroll-revealed element and lazy-loaded cards</h2>
+            <p>Content is created only when it enters the viewport.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <div class="subsection">
+          <h4>Element displayed after scrolling</h4>
+          <div id="scroll-area" data-testid="scroll-area"
+               style="max-height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:1rem">
+            <p>Scroll down inside this box…</p><p>Keep going…</p><p>Almost…</p><p>Nearly there…</p>
+            <div id="scroll-target-sentinel" style="height:1px"></div>
+            <div id="scroll-reveal-slot" data-testid="scroll-reveal-slot"></div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h4>Lazy-loaded cards</h4>
+          <p class="text-small">Six cards load in batches of two as you scroll the container.</p>
+          <div id="lazy-scroll" style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:1rem">
+            <div class="grid grid-2" id="lazy-container" data-testid="lazy-container"></div>
+            <div id="lazy-sentinel" class="loading-block" data-testid="lazy-sentinel">
+              <span class="spinner dark"></span> Loading more cards…
+            </div>
+          </div>
+          <p class="text-small text-muted mt-1">Loaded cards:
+            <strong id="lazy-count" data-testid="lazy-count">0</strong> / 6</p>
+          <button class="btn btn-xs btn-secondary" type="button" id="restart-lazy" data-testid="restart-lazy">Restart test</button>
+        </div>
+      </section>
+
+      <!-- 6 · HARD CASES -->
+      <section class="section" data-testid="hard-cases-section">
+        <div class="section-head">
+          <div><h2>6 · Stale elements, overlays, moving targets</h2>
+            <p>The scenarios that break naive scripts.</p></div>
+          <span class="badge badge-advanced">advanced</span>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="subsection">
+            <h4>Stale element reference</h4>
+            <p class="text-small">Find the button, press “Rebuild DOM”, then try to click your stored reference —
+               Selenium raises <code class="inline-code">StaleElementReferenceException</code>.</p>
+            <div id="stale-host" data-testid="stale-host">
+              <button class="btn btn-sm btn-primary" type="button" id="stale-button" data-testid="stale-button">
+                Original button (generation 1)
+              </button>
+            </div>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-warning" type="button" id="rebuild-dom" data-testid="rebuild-dom">Rebuild DOM</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-stale" data-testid="restart-stale">Restart test</button>
+            </div>
+          </div>
+
+          <div class="subsection relative" id="overlay-demo" data-testid="overlay-demo">
+            <h4>Overlay blocking an element (4s)</h4>
+            <p class="text-small">The overlay intercepts clicks. Wait for it to disappear before clicking.</p>
+            <button class="btn btn-sm btn-primary" type="button" id="blocked-button" data-testid="blocked-button">
+              Click me (currently blocked)
+            </button>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-overlay" data-testid="restart-overlay">Restart test</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Element moving to another container</h4>
+            <div class="dnd-grid">
+              <div class="drop-zone" id="container-a" data-testid="container-a">
+                <h5>Container A</h5>
+                <div class="drag-item" id="moving-element" data-testid="moving-element">I move between containers</div>
+              </div>
+              <div class="drop-zone" id="container-b" data-testid="container-b"><h5>Container B</h5></div>
+            </div>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-primary" type="button" id="move-element" data-testid="move-element">Move element</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-move" data-testid="restart-move">Restart test</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>Randomly positioned button</h4>
+            <p class="text-small">The button jumps to a new random position inside the fixed area below.</p>
+            <div id="random-area" data-testid="random-area"
+                 style="position:relative;height:170px;border:2px dashed var(--border-strong);border-radius:12px;overflow:hidden">
+              <button class="btn btn-sm btn-primary" type="button" id="random-button" data-testid="random-button"
+                      style="position:absolute;left:10px;top:10px">Catch me</button>
+            </div>
+            <div class="btn-group mt-2">
+              <button class="btn btn-xs btn-primary" type="button" id="toggle-jumping" data-testid="toggle-jumping">Start jumping (every 2s)</button>
+              <button class="btn btn-xs btn-secondary" type="button" id="restart-random" data-testid="restart-random">Restart test</button>
+            </div>
+            <p class="text-small text-muted mt-1">Catches: <strong id="catch-count" data-testid="catch-count">0</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · TEMPORARY NOTIFICATION + RESTART ALL -->
+      <section class="section" data-testid="restart-section">
+        <div class="section-head">
+          <div><h2>7 · Temporary notification &amp; restart everything</h2>
+            <p>A notification that exists for only 3 seconds, plus a single button to reset the whole page.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" id="show-temp-notification" data-testid="show-temp-notification">Show 3-second notification</button>
+          <button class="btn btn-secondary" type="button" id="restart-all" data-testid="restart-all-tests">Restart all dynamic tests</button>
+        </div>
+        <div id="temp-notification-slot" class="mt-2" style="min-height:56px" data-testid="temp-notification-slot"></div>
+        <div class="result-box mt-2" id="dynamic-result" data-testid="dynamic-result" role="status" aria-live="polite">
+          No dynamic scenario completed yet.
+        </div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dynamic.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-page="windows" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice page for new tabs, new windows, child pages that return data and simulated in-app tabs.">
+  <title>Windows &amp; Tabs Practice | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="windows-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="Open new tabs and windows, pass data back from a child page, close child windows and switch between simulated in-application tabs. Every child page lives inside this project."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>Window handling recipe</h4>
+          <ul>
+            <li>Store the parent handle first:
+                <code class="inline-code">String parent = driver.getWindowHandle();</code></li>
+            <li>Click the button, then iterate <code class="inline-code">driver.getWindowHandles()</code>
+                and switch to the handle that is not the parent.</li>
+            <li>Each child page has a <strong>unique title and unique H1</strong> so you can assert which window you
+                landed on: “Child Window One”, “Child Window Two”, “Child Window Three”.</li>
+            <li>Playwright: <code class="inline-code">const [popup] = await Promise.all([page.waitForEvent('popup'), page.click('#open-new-window')]);</code></li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> after sending data from a child page, the
+            “Message received from the child window” box below shows the text you typed there.</span>
+        </div>
+      </div>
+
+      <!-- 1 · TABS AND WINDOWS -->
+      <section class="section" data-testid="window-buttons-section">
+        <div class="section-head">
+          <div><h2>1 · Open tabs and windows</h2>
+            <p>New tab, new window with size, multiple tabs at once and a child page for data exchange.</p></div>
+          <span class="badge badge-intermediate">intermediate</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" type="button" id="open-new-tab" name="openNewTab"
+                  data-testid="open-new-tab" aria-label="Open a new browser tab">Open a new tab</button>
+          <button class="btn btn-primary" type="button" id="open-new-window" name="openNewWindow"
+                  data-testid="open-new-window" aria-label="Open a new browser window">Open a new window (900×600)</button>
+          <button class="btn btn-secondary" type="button" id="open-multiple-tabs" name="openMultipleTabs"
+                  data-testid="open-multiple-tabs" aria-label="Open three tabs at once">Open 3 tabs at once</button>
+          <button class="btn btn-secondary" type="button" id="open-child-page" name="openChildPage"
+                  data-testid="open-child-page" aria-label="Open the data exchange child page">Open child page (data exchange)</button>
+          <a class="btn btn-secondary" href="pages/child-window-3.html" target="_blank" rel="noopener"
+             id="target-blank-link" data-testid="target-blank-link">Anchor with target="_blank"</a>
+        </div>
+
+        <div class="btn-group mt-2">
+          <button class="btn btn-danger" type="button" id="close-child-window" data-testid="close-child-window"
+                  aria-label="Close the last opened child window">Close last child window</button>
+          <button class="btn btn-danger" type="button" id="close-all-children" data-testid="close-all-children"
+                  aria-label="Close every child window opened from this page">Close all child windows</button>
+          <button class="btn btn-ghost" type="button" id="count-children" data-testid="count-children">Count open children</button>
+        </div>
+
+        <div class="result-box mt-2" id="window-result" data-testid="window-result" role="status" aria-live="polite">
+          No window has been opened yet.
+        </div>
+
+        <h4 class="mt-3">Message received from the child window</h4>
+        <div class="result-box" id="child-message" data-testid="child-message" role="status" aria-live="polite">
+          Nothing received yet. Open the child page, type a message and press “Send to parent”.
+        </div>
+        <span class="expected"><strong>Expected result:</strong> the child page sends
+          <code class="inline-code">{ from: 'child-window-1', message: '…' }</code> back to this page using
+          <code class="inline-code">postMessage</code> and <code class="inline-code">localStorage</code>.</span>
+      </section>
+
+      <!-- 2 · CHILD PAGE DIRECTORY -->
+      <section class="section" data-testid="child-pages-section">
+        <div class="section-head">
+          <div><h2>2 · Child pages in this project</h2>
+            <p>All three child pages are static files inside <code class="inline-code">/pages</code> — no external sites.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table striped" id="child-pages-table" data-testid="child-pages-table">
+            <thead><tr><th>File</th><th>Window title</th><th>Main heading (H1)</th><th>Contains</th><th>Open</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><code class="inline-code">pages/child-window-1.html</code></td>
+                <td>Child Window One | Practice Hub</td><td>Child Window One</td>
+                <td>Text field, send-to-parent button, close button</td>
+                <td><a href="pages/child-window-1.html" target="_blank" rel="noopener" data-testid="link-child-1">Open</a></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">pages/child-window-2.html</code></td>
+                <td>Child Window Two | Practice Hub</td><td>Child Window Two</td>
+                <td>Login-style form, counter button, close button</td>
+                <td><a href="pages/child-window-2.html" target="_blank" rel="noopener" data-testid="link-child-2">Open</a></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">pages/child-window-3.html</code></td>
+                <td>Child Window Three | Practice Hub</td><td>Child Window Three</td>
+                <td>Static data table, alert button, close button</td>
+                <td><a href="pages/child-window-3.html" target="_blank" rel="noopener" data-testid="link-child-3">Open</a></td>
+              </tr>
+              <tr>
+                <td><code class="inline-code">pages/error-page.html</code></td>
+                <td>404 — Page Not Found | Practice Hub</td><td>404 — Practice Page Not Found</td>
+                <td>Controlled error page for “broken link” tests</td>
+                <td><a href="pages/error-page.html" target="_blank" rel="noopener" data-testid="link-error-page">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3 · SIMULATED APP TABS -->
+      <section class="section" data-testid="app-tabs-section">
+        <div class="section-head">
+          <div><h2>3 · Simulated application tabs</h2>
+            <p>In-page tabs (not browser tabs) — no window switching required, only clicks and waits.</p></div>
+          <span class="badge badge-beginner">beginner</span>
+        </div>
+
+        <div class="tabs" data-tabs data-tabs-scope="app-tab-panels" role="tablist" aria-label="Simulated application tabs">
+          <button class="tab-btn active" type="button" data-tab="app-tab-1" id="app-tab-btn-1"
+                  data-testid="app-tab-1" aria-selected="true">Overview</button>
+          <button class="tab-btn" type="button" data-tab="app-tab-2" id="app-tab-btn-2"
+                  data-testid="app-tab-2" aria-selected="false">Test runs</button>
+          <button class="tab-btn" type="button" data-tab="app-tab-3" id="app-tab-btn-3"
+                  data-testid="app-tab-3" aria-selected="false">Defects</button>
+          <button class="tab-btn" type="button" data-tab="app-tab-4" id="app-tab-btn-4"
+                  data-testid="app-tab-4" aria-selected="false">Settings</button>
+        </div>
+
+        <div id="app-tab-panels">
+          <div class="tab-panel active" id="app-tab-1" role="tabpanel" aria-labelledby="app-tab-btn-1">
+            <h4>Overview</h4>
+            <div class="grid grid-3">
+              <div class="stat-tile"><div class="value" data-testid="overview-total">1 248</div><div class="label">Total test cases</div></div>
+              <div class="stat-tile"><div class="value text-success" data-testid="overview-passed">1 173</div><div class="label">Passed</div></div>
+              <div class="stat-tile"><div class="value text-danger" data-testid="overview-failed">75</div><div class="label">Failed</div></div>
+            </div>
+          </div>
+          <div class="tab-panel" id="app-tab-2" role="tabpanel" aria-labelledby="app-tab-btn-2">
+            <h4>Test runs</h4>
+            <div class="table-wrap">
+              <table class="data-table striped" data-testid="test-runs-table">
+                <thead><tr><th>Run ID</th><th>Suite</th><th>Started</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>RUN-9001</td><td>Smoke</td><td>Today 09:14</td><td><span class="status-pill active">Passed</span></td></tr>
+                  <tr><td>RUN-9002</td><td>Regression</td><td>Today 10:02</td><td><span class="status-pill inactive">Failed</span></td></tr>
+                  <tr><td>RUN-9003</td><td>API</td><td>Today 11:30</td><td><span class="status-pill active">Passed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-panel" id="app-tab-3" role="tabpanel" aria-labelledby="app-tab-btn-3">
+            <h4>Defects</h4>
+            <ul>
+              <li><strong>BUG-4412</strong> — Login button stays disabled after a failed attempt (High)</li>
+              <li><strong>BUG-4413</strong> — Employee table sort ignores currency formatting (Medium)</li>
+              <li><strong>BUG-4414</strong> — Date picker allows a disabled date via keyboard (Low)</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="app-tab-4" role="tabpanel" aria-labelledby="app-tab-btn-4">
+            <h4>Settings</h4>
+            <label class="switch mb-2" for="app-setting-notify">
+              <input type="checkbox" id="app-setting-notify" data-testid="app-setting-notify" checked>
+              <span class="track"></span> Email me test run summaries
+            </label>
+            <div class="field" style="max-width:280px">
+              <label for="app-setting-retention">Result retention</label>
+              <select id="app-setting-retention" class="form-control" data-testid="app-setting-retention">
+                <option>30 days</option><option selected>90 days</option><option>1 year</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="result-box mt-2" id="app-tab-result" data-testid="app-tab-result">Active tab: Overview</div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dynamic.js"></script>
+</body>
+</html>

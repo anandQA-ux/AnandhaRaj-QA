@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A completely static practice website for learning web UI automation testing with Selenium, Playwright, Cypress and FireFlink.">
+  <title>Automation Testing Practice Hub | Learn Web Automation Through Real Interactions</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="home-page">
+  <a class="skip-link" href="#main-content" data-testid="skip-link">Skip to main content</a>
+
+  <!-- Navbar is injected by js/main.js so every page stays consistent -->
+  <header id="app-navbar"></header>
+
+  <main id="main-content">
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-testid="hero-section">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow" data-testid="hero-eyebrow">100% static · no backend · offline ready</span>
+          <h1 data-testid="hero-title">Learn Web Automation Through Real Interactions</h1>
+          <p class="lead" data-testid="hero-description">
+            Automation Testing Practice Hub is a safe training application built for beginner and intermediate
+            testers. Every control on this site really works — forms validate, tables sort, alerts pop, frames
+            load, files download and the cart calculates totals. Practise XPath, CSS selectors, waits, windows,
+            iFrames, Shadow DOM and complete end-to-end flows without touching a production website.
+          </p>
+          <div class="btn-group mt-2">
+            <a class="btn btn-lg btn-light" href="elements.html" id="start-practicing" data-testid="start-practicing-button"
+               name="startPracticing" aria-label="Start practicing with basic elements">
+              Start Practicing
+            </a>
+            <a class="btn btn-lg btn-outline-light" href="test-scenarios.html" id="view-scenarios" data-testid="view-scenarios-button"
+               name="viewScenarios" aria-label="View the documented test scenarios">
+              View Test Scenarios
+            </a>
+          </div>
+
+          <div class="hero-stats" data-testid="hero-stats">
+            <div><span class="num" data-testid="stat-modules">19</span><span class="lbl">Practice pages</span></div>
+            <div><span class="num" data-testid="stat-scenarios">82</span><span class="lbl">Test scenarios</span></div>
+            <div><span class="num" data-testid="stat-challenges">20</span><span class="lbl">Locator challenges</span></div>
+            <div><span class="num" data-testid="stat-records">32</span><span class="lbl">Employee records</span></div>
+          </div>
+        </div>
+
+        <!-- Code sample card: shows the same element being located by 4 tools -->
+        <div class="hero-card" data-testid="hero-code-card">
+          <div class="tabs-mini" role="tablist" aria-label="Sample automation code">
+            <button type="button" class="active" data-code="selenium" role="tab" aria-selected="true" data-testid="code-tab-selenium">Selenium</button>
+            <button type="button" data-code="playwright" role="tab" aria-selected="false" data-testid="code-tab-playwright">Playwright</button>
+            <button type="button" data-code="cypress" role="tab" aria-selected="false" data-testid="code-tab-cypress">Cypress</button>
+          </div>
+          <pre id="hero-code" data-testid="hero-code-sample"></pre>
+          <p class="text-small mb-0" style="color:rgba(255,255,255,.85);margin-top:.6rem">
+            Same login form, three frameworks — every locator below really exists on
+            <a href="login.html" style="color:#fff;text-decoration:underline">login.html</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- ================= TOOL BADGES ================= -->
+      <section class="section mt-3" data-testid="tools-section">
+        <div class="section-head">
+          <div>
+            <h2>Works with every popular automation tool</h2>
+            <p>The markup uses stable <code class="inline-code">id</code>, <code class="inline-code">name</code> and
+               <code class="inline-code">data-testid</code> attributes, so the same page can be automated with any framework.</p>
+          </div>
+        </div>
+        <div class="tool-badges" id="tool-badges" data-testid="tool-badges">
+          <span class="tool-badge" data-tool="selenium" title="Selenium WebDriver (Java, Python, C#, JS)"><span class="dot"></span>Selenium</span>
+          <span class="tool-badge" data-tool="playwright" title="Playwright (Node, Python, Java, .NET)"><span class="dot"></span>Playwright</span>
+          <span class="tool-badge" data-tool="cypress" title="Cypress (JavaScript / TypeScript)"><span class="dot"></span>Cypress</span>
+          <span class="tool-badge" data-tool="fireflink" title="FireFlink low-code automation platform"><span class="dot"></span>FireFlink</span>
+        </div>
+      </section>
+
+      <!-- ================= PROGRESS ================= -->
+      <section class="section" id="progress" data-testid="progress-section">
+        <div class="section-head">
+          <div>
+            <h2>Your learning progress</h2>
+            <p>Progress is stored in <code class="inline-code">localStorage</code> under the key
+               <code class="inline-code">ath_progress</code> — a great target for storage assertions.</p>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" id="reset-progress" data-testid="reset-progress-button">
+            Reset progress
+          </button>
+        </div>
+
+        <div class="grid grid-4 mb-3" id="progress-tiles"></div>
+
+        <div class="flex-between mb-1">
+          <strong class="text-small">Modules visited</strong>
+          <span class="text-small text-muted" id="progress-label" data-testid="progress-label">0 of 0</span>
+        </div>
+        <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-meter">
+          <div class="progress-bar striped" id="progress-bar" data-testid="progress-bar"></div>
+        </div>
+
+        <h4 class="mt-3">Recently visited modules</h4>
+        <div id="recent-modules" class="grid grid-3" data-testid="recent-modules"></div>
+      </section>
+
+      <!-- ================= MODULE CARDS ================= -->
+      <section class="section" id="modules" data-testid="modules-section">
+        <div class="section-head">
+          <div>
+            <h2>Practice modules</h2>
+            <p>Filter by difficulty, then open a module. Each module page contains instruction cards,
+               expected results, a locator practice panel, a developer panel and an automation event log.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" data-testid="difficulty-filters">
+          <span class="text-small text-bold">Difficulty:</span>
+          <button class="chip active" type="button" data-level="all" data-testid="filter-all">All modules</button>
+          <button class="chip" type="button" data-level="beginner" data-testid="filter-beginner">Beginner</button>
+          <button class="chip" type="button" data-level="intermediate" data-testid="filter-intermediate">Intermediate</button>
+          <button class="chip" type="button" data-level="advanced" data-testid="filter-advanced">Advanced</button>
+          <div class="field ml-auto" style="min-width:230px">
+            <label class="sr-only" for="module-search">Search practice modules</label>
+            <input type="search" id="module-search" name="moduleSearch" class="form-control" placeholder="Search modules…"
+                   aria-label="Search practice modules" data-testid="module-search" title="Search practice modules">
+          </div>
+        </div>
+
+        <p class="text-small text-muted" id="module-count" data-testid="module-count"></p>
+        <div class="grid grid-auto-lg" id="module-grid" data-testid="module-grid"></div>
+        <div class="empty-state hidden" id="module-empty" data-testid="module-empty">
+          <p class="text-bold">No module matches your filters.</p>
+          <button class="btn btn-sm btn-secondary" type="button" id="clear-module-filters" data-testid="clear-module-filters">Clear filters</button>
+        </div>
+      </section>
+
+      <!-- ================= HOW TO USE ================= -->
+      <section class="section" data-testid="how-to-section">
+        <div class="section-head">
+          <div>
+            <h2>How to use this practice hub</h2>
+            <p>A suggested learning path from your first locator to a full end-to-end flow.</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>1 · Learn the locators</h3>
+            <p>Start on <a href="elements.html">Basic Elements</a>. Open the collapsible
+               <strong>Locator Practice Information</strong> panel, write your own XPath/CSS, then press
+               <em>Show Locator Answer</em> to compare.</p>
+          </div>
+          <div class="card">
+            <h3>2 · Automate real flows</h3>
+            <p>Log in with the demo credentials, register a user, filter the employee table, upload a file and
+               complete a checkout. Every action produces realistic success and error messages.</p>
+          </div>
+          <div class="card">
+            <h3>3 · Master synchronisation</h3>
+            <p>Move on to <a href="dynamic-elements.html">Dynamic Elements</a>,
+               <a href="frames.html">iFrames</a> and <a href="shadow-dom.html">Shadow DOM</a> to practise explicit
+               waits, frame switching and piercing selectors.</p>
+          </div>
+        </div>
+
+        <div class="credentials-box mt-3" data-testid="home-credentials">
+          <strong>Demo test credentials</strong>
+          <table>
+            <tr><td>Username</td><td data-testid="cred-username">testuser</td></tr>
+            <tr><td>Email</td><td data-testid="cred-email">test@example.com</td></tr>
+            <tr><td>Password</td><td data-testid="cred-password">Test@123</td></tr>
+            <tr><td>Coupon</td><td data-testid="cred-coupon">AUTOMATION10 (10% discount)</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= DEVELOPER PANEL ================= -->
+      <section id="app-dev-panel" aria-label="Developer information panel"></section>
+
+      <!-- ================= EVENT LOG ================= -->
+      <section id="app-event-log" aria-label="Automation event log"></section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

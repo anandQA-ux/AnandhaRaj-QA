@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-page="test-scenarios" data-base=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eighty-two documented manual and automation test scenarios for the practice hub, with filters, progress tracking and CSV export.">
+  <title>Test Scenarios | Automation Testing Practice Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body data-testid="test-scenarios-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="app-navbar"></header>
+
+  <div class="page-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="content-area" id="main-content">
+      <ol id="app-breadcrumb"></ol>
+      <button class="btn btn-sm btn-secondary mb-2 hidden sidebar-mobile-btn" id="sidebar-mobile-btn" type="button">Show module list</button>
+      <header id="app-page-header" data-subtitle="A ready-made test suite for this website: every scenario has an ID, module, preconditions, steps, test data, expected result, priority, test type and an automation-suitability rating."></header>
+
+      <div class="instruction-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <div>
+          <h4>How to use this suite</h4>
+          <ul>
+            <li>Filter by module, priority or test type, then work through the list — tick each scenario as you finish it.</li>
+            <li>Click a row to expand the full detail: preconditions, numbered steps, test data and expected result.</li>
+            <li>Select scenarios and press <em>Export selected as CSV</em> to import them into Excel, Jira or TestRail.</li>
+            <li>Completion state lives in <code class="inline-code">localStorage → ath_scenario_progress</code>.</li>
+          </ul>
+          <span class="expected"><strong>Expected result:</strong> the counters above the table always match the filters
+            you applied.</span>
+        </div>
+      </div>
+
+      <section class="section" data-testid="scenario-stats-section">
+        <div class="section-head">
+          <div><h2>Suite overview</h2><p>Totals update as you complete scenarios.</p></div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-secondary" type="button" id="mark-all-visible" data-testid="mark-all-visible">Mark visible as completed</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="reset-scenario-progress" data-testid="reset-scenario-progress">Reset progress</button>
+          </div>
+        </div>
+        <div class="grid grid-4" id="scenario-stats"></div>
+        <div class="flex-between mt-3 mb-1">
+          <strong class="text-small">Completed scenarios</strong>
+          <span class="text-small text-muted" id="scenario-progress-label" data-testid="scenario-progress-label">0 of 0</span>
+        </div>
+        <div class="progress" role="progressbar" aria-labelledby="scenario-progress-label"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scenario-progress-meter">
+          <div class="progress-bar striped" id="scenario-progress-bar" data-testid="scenario-progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="section" data-testid="scenario-table-section">
+        <div class="section-head">
+          <div><h2>Test scenarios</h2>
+            <p>Click any row to expand its full details.</p></div>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="field">
+            <label for="scenario-search">Search scenarios</label>
+            <input type="search" id="scenario-search" name="scenarioSearch" class="form-control"
+                   placeholder="e.g. coupon, locked, iframe" data-testid="scenario-search"
+                   aria-label="Search test scenarios">
+          </div>
+          <div class="field">
+            <label for="scenario-module-filter">Module</label>
+            <select id="scenario-module-filter" class="form-control" data-testid="scenario-module-filter"
+                    aria-label="Filter by module">
+              <option value="">All modules</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scenario-priority-filter">Priority</label>
+            <select id="scenario-priority-filter" class="form-control" data-testid="scenario-priority-filter"
+                    aria-label="Filter by priority">
+              <option value="">All priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scenario-type-filter">Test type</label>
+            <select id="scenario-type-filter" class="form-control" data-testid="scenario-type-filter"
+                    aria-label="Filter by test type">
+              <option value="">All types</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scenario-status-filter">Status</label>
+            <select id="scenario-status-filter" class="form-control" data-testid="scenario-status-filter"
+                    aria-label="Filter by completion status">
+              <option value="">All</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" id="clear-scenario-filters" data-testid="clear-scenario-filters">Clear filters</button>
+        </div>
+
+        <div class="flex-between mb-2">
+          <div class="btn-group">
+            <button class="btn btn-sm btn-primary" type="button" id="export-selected-scenarios" data-testid="export-selected-scenarios">Export selected as CSV</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="export-all-scenarios" data-testid="export-all-scenarios">Export all as CSV</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="expand-all-scenarios" data-testid="expand-all-scenarios">Expand all</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="collapse-all-scenarios" data-testid="collapse-all-scenarios">Collapse all</button>
+          </div>
+          <span class="badge badge-primary" id="scenario-selected-count" data-testid="scenario-selected-count">0 selected</span>
+        </div>
+
+        <p class="text-small text-muted" id="scenario-count" data-testid="scenario-count"></p>
+
+        <div class="table-wrap scroll-x">
+          <table class="data-table" id="scenario-table" data-testid="scenario-table">
+            <caption class="sr-only">Test scenarios with priority, type and completion state</caption>
+            <thead>
+              <tr>
+                <th style="width:34px"><input type="checkbox" id="select-all-scenarios"
+                    data-testid="select-all-scenarios" aria-label="Select all visible scenarios"></th>
+                <th style="width:34px">Done</th>
+                <th>Scenario ID</th>
+                <th>Module</th>
+                <th>Scenario description</th>
+                <th>Priority</th>
+                <th>Test type</th>
+                <th>Automation</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-body"></tbody>
+          </table>
+        </div>
+        <div class="result-box mt-2" id="scenario-result" data-testid="scenario-result" role="status" aria-live="polite">
+          No scenario action performed yet.
+        </div>
+      </section>
+
+      <section id="app-locator-panel"></section>
+      <section id="app-dev-panel"></section>
+      <section id="app-event-log"></section>
+    </main>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/scenarios.js"></script>
+</body>
+</html>
