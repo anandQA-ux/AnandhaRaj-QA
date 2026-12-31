@@ -60,6 +60,7 @@ an internet connection.
 - Shadow DOM: 6 open-shadow-root custom elements including a nested shadow root and a full form
 - Accessibility: correct semantic/ARIA patterns **plus** a clearly marked broken zone with 8 defects
   and a reveal-the-answer checklist
+- A **Real Task** on 16 practice pages: a requirement with acceptance criteria and automatic Pass/Fail
 - 20 **Automation Challenges** with hints, answers and per-challenge progress tracking
 
 ### Application features
@@ -119,6 +120,7 @@ automation-testing-practice-hub/
 │   ├── shadow-dom.js           shadow-dom.html custom elements
 │   ├── accessibility.js        accessibility.html
 │   ├── challenges.js           challenges.html (all 20 challenge definitions)
+│   ├── tasks.js                "Real Task" on 16 practice pages: requirement, checks, sample solution
 │   ├── scenarios.js            test-scenarios.html (the 82-scenario data set)
 │   └── dashboard.js            dashboard.html + profile.html
 │
@@ -590,6 +592,7 @@ Useful for storage assertions and for cleaning state between tests.
 | `ath_recent_modules` | localStorage | Last 6 visited modules |
 | `ath_scenario_progress` | localStorage | Completed test scenarios |
 | `ath_challenge_progress` | localStorage | Solved challenges |
+| `ath_task_<page>` | localStorage | Criteria met in that page's Real Task |
 | `ath_cart` / `ath_wishlist` | localStorage | Shopping cart and wishlist |
 | `ath_orders` | localStorage | Placed practice orders |
 | `ath_form_draft` | localStorage | Contact-form draft |
