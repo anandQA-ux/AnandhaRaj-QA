@@ -119,6 +119,7 @@ automation-testing-practice-hub/
 │   ├── shadow-dom.js           shadow-dom.html custom elements
 │   ├── accessibility.js        accessibility.html
 │   ├── challenges.js           challenges.html (all 20 challenge definitions)
+│   ├── tasks.js                "Real Task" requirement + automatic checks (Login pilot)
 │   ├── scenarios.js            test-scenarios.html (the 82-scenario data set)
 │   └── dashboard.js            dashboard.html + profile.html
 │
@@ -590,6 +591,7 @@ Useful for storage assertions and for cleaning state between tests.
 | `ath_recent_modules` | localStorage | Last 6 visited modules |
 | `ath_scenario_progress` | localStorage | Completed test scenarios |
 | `ath_challenge_progress` | localStorage | Solved challenges |
+| `ath_task_login` | localStorage | Criteria met in the Login Real Task |
 | `ath_cart` / `ath_wishlist` | localStorage | Shopping cart and wishlist |
 | `ath_orders` | localStorage | Placed practice orders |
 | `ath_form_draft` | localStorage | Contact-form draft |
